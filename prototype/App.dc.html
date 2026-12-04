@@ -192,108 +192,89 @@ button:focus-visible{outline:3px solid #2563EB;outline-offset:2px}
 
 <!-- ================= ISSUE ================= -->
 <sc-if value="{{ isIssue }}">
-<div class="vv-scroll" style="position: absolute; inset: 0; overflow-y: auto; background: #FFFFFF">
-  <div style="position: relative; height: 320px">
-    <sc-if value="{{ curIsSot }}">
-      <svg width="390" height="320" viewBox="0 50 390 320" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0" role="img" aria-label="Photo of a pothole in the road"><use href="#vvHole" x="0" y="0" width="390" height="420"></use></svg>
-    </sc-if>
-    <sc-if value="{{ curNotSot }}">
-      <div aria-hidden="true" style="position: absolute; inset: 0; background: #F4F6F8; display: grid; place-items: center; font-size: 120px">{{ cur.emoji }}</div>
-    </sc-if>
-    <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0) 30%, rgba(255,255,255,0) 70%, #FFFFFF 100%)"></div>
-    <button onClick="{{ toMap }}" aria-label="Back to the map" style="position: absolute; top: 50px; left: 16px; width: 48px; height: 48px; border: 0; border-radius: 24px; background: rgba(255,255,255,.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); display: grid; place-items: center">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F1114" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"></path></svg>
+<div style="position: absolute; inset: 0; background: #FFFFFF">
+<div class="vv-scroll" style="position: absolute; inset: 0; overflow-y: auto; padding-bottom: 120px; box-sizing: border-box">
+  <div style="position: relative; height: 300px; background: #ECEFF3 url({{ curHero }}) center / cover no-repeat" role="img" aria-label="Photo of the issue">
+    <div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 64px; background: linear-gradient(180deg, rgba(255,255,255,0), #FFFFFF)"></div>
+    <button onClick="{{ toMap }}" aria-label="Back to the map" style="position: absolute; top: 54px; left: 16px; width: 44px; height: 44px; border: 0; border-radius: 22px; background: #FFFFFF; box-shadow: 0 2px 8px rgba(15,17,20,.10); display: grid; place-items: center">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F1114" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"></path></svg>
     </button>
-    <span style="position: absolute; top: 58px; right: 16px; height: 32px; padding: 0 12px; border-radius: 16px; background: rgba(255,255,255,.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0F1114" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>
-      1 of 9 photos
-    </span>
+    <span style="position: absolute; top: 60px; right: 16px; height: 32px; padding: 0 12px; border-radius: 16px; background: #FFFFFF; box-shadow: 0 2px 8px rgba(15,17,20,.10); font-size: 13px; font-weight: 500; display: flex; align-items: center">1 of 9 photos</span>
   </div>
 
-  <div style="position: relative; margin-top: -26px; padding: 0 20px 48px; display: flex; flex-direction: column; gap: 18px">
-    <div style="display: flex; gap: 8px; flex-wrap: wrap">
-      <span style="height: 30px; padding: 0 12px; border-radius: 15px; background: #F4F6F8; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px"><span aria-hidden="true">{{ cur.emoji }}</span>{{ cur.cat }}</span>
-      <span style="height: 30px; padding: 0 12px; border-radius: 15px; background: #FCEBEE; color: #B8233A; font-size: 13px; font-weight: 700; display: flex; align-items: center">Fix</span>
-      <span style="height: 30px; padding: 0 12px; border-radius: 15px; background: #F4F6F8; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px">Severity
-        <span style="display: flex; gap: 3px" aria-label="{{ cur.sev }} of 5">
-          <sc-for list="{{ sevDots }}" as="sd" hint-placeholder-count="5"><span style="width: 7px; height: 7px; border-radius: 4px; background: {{sd.bg}}"></span></sc-for>
-        </span>
-      </span>
-    </div>
-
+  <div style="padding: 4px 20px 0; display: flex; flex-direction: column; gap: 20px">
     <div style="display: flex; flex-direction: column; gap: 6px">
-      <h1 style="margin: 0; font-weight: 700; font-size: 28px; line-height: 1.1">{{ cur.title }}</h1>
-      <p style="margin: 0; font-size: 15px; color: #5F6673">{{ cur.addr }} · Dreta de l'Eixample</p>
+      <h1 style="margin: 0; font-weight: 700; font-size: 28px; line-height: 1.15; text-wrap: balance">{{ cur.title }}</h1>
+      <p style="margin: 0; font-size: 15px; line-height: 1.4; color: #5F6673">{{ cur.addr }}</p>
+      <p style="margin: 4px 0 0; font-size: 13px; line-height: 1.45; color: #5F6673; display: flex; gap: 8px; align-items: flex-start; text-wrap: pretty">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5F6673" stroke-width="2" stroke-linecap="round" style="flex: none; margin-top: 1px" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2.5 2M9 2h6"></path></svg>
+        <span>The city fixes road reports in the Eixample in <strong style="color: #0F1114; font-weight: 600">14 days</strong> on average. Source: IRIS open data.</span>
+      </p>
     </div>
 
-    <div style="display: flex; align-items: center; gap: 12px">
-      <span aria-hidden="true" style="display: flex">
-        <span style="width: 30px; height: 30px; border-radius: 15px; background: #C4CAD2; border: 2px solid #FFFFFF"></span>
-        <span style="width: 30px; height: 30px; border-radius: 15px; background: #C4CAD2; border: 2px solid #FFFFFF; margin-left: -10px"></span>
-        <span style="width: 30px; height: 30px; border-radius: 15px; background: #C4CAD2; border: 2px solid #FFFFFF; margin-left: -10px"></span>
-        <sc-if value="{{ curJoined }}"><span class="vv-pop" style="width: 30px; height: 30px; border-radius: 15px; background: #D6304A; border: 2px solid #FFFFFF; margin-left: -10px"></span></sc-if>
-      </span>
-      <sc-if value="{{ curJoined }}"><span style="font-weight: 700; font-size: 17px">You + {{ curBase }} neighbours</span></sc-if>
-      <sc-if value="{{ curNotJoined }}"><span style="font-weight: 600; font-size: 16px">{{ curBase }} neighbours reported this</span></sc-if>
-    </div>
+    <!-- steps: how far this issue is on the road to a hearing -->
+    <section aria-label="Progress" style="background: #F6F7F9; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px">
+        <span style="display: flex; align-items: baseline; gap: 2px">
+          <span style="font-weight: 600; font-size: 32px; line-height: 1; font-variant-numeric: tabular-nums">{{ curN }}</span>
+          <span style="font-size: 15px; color: #5F6673">/{{ curNext }}</span>
+        </span>
+        <span style="font-size: 13px; font-weight: 500; text-align: right">{{ curToGo }}</span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
+        <sc-for list="{{ curSteps }}" as="st" hint-placeholder-count="4">
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <span style="height: 6px; border-radius: 3px; background: #E6E9ED; display: block; overflow: hidden"><span style="display: block; height: 6px; width: {{st.pct}}%; border-radius: 3px; background: {{st.c}}"></span></span>
+            <span style="display: flex; flex-direction: column; gap: 1px">
+              <span style="font-size: 13px; font-weight: 600; color: {{st.fg}}; font-variant-numeric: tabular-nums">{{ st.at }}</span>
+              <span style="font-size: 11px; line-height: 1.3; color: #5F6673; text-wrap: balance">{{ st.name }}</span>
+            </span>
+          </div>
+        </sc-for>
+      </div>
+      <p style="margin: 0; font-size: 13px; line-height: 1.45; color: #5F6673; text-wrap: pretty">{{ curStepNote }}</p>
+    </section>
 
-    <sc-if value="{{ curNotJoined }}">
-      <button onClick="{{ toggleMeToo }}" class="vv-press" style="height: 58px; border: 0; border-radius: 29px; background: {{accent}}; color: #FFFFFF; font-weight: 700; font-size: 17px; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 4px 12px rgba(15,17,20,.06)">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
-        Me too
+    <!-- AI summary: one line, opens to the full summary and the original reports -->
+    <section aria-label="AI summary" style="background: #F6F7F9; border-radius: 20px; overflow: hidden">
+      <button onClick="{{ toggleOrig }}" aria-expanded="{{ origOpenStr }}" style="width: 100%; border: 0; background: transparent; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; text-align: left">
+        <span style="width: 100%; display: flex; align-items: center; gap: 8px">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#6D3FE0" aria-hidden="true"><path d="M10 3l1.6 4.4L16 9l-4.4 1.6L10 15l-1.6-4.4L4 9l4.4-1.6z"></path><path d="M18 13l.9 2.1L21 16l-2.1.9L18 19l-.9-2.1L15 16l2.1-.9z"></path></svg>
+          <span style="font-size: 13px; font-weight: 600">AI summary</span>
+          <span style="font-size: 13px; color: #5F6673; flex: 1">{{ curReports }}</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5F6673" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate({{origRot}}deg); transition: transform .2s" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+        </span>
+        <span style="font-size: 14px; line-height: 1.5; color: #0F1114; display: -webkit-box; -webkit-line-clamp: {{origClamp}}; -webkit-box-orient: vertical; overflow: hidden; text-wrap: pretty">{{ cur.summary }}</span>
       </button>
-    </sc-if>
-    <sc-if value="{{ curJoined }}">
-      <button onClick="{{ toggleMeToo }}" class="vv-press" style="height: 58px; border: 2px solid #0B7A53; border-radius: 29px; background: #E5F5EC; color: #0F1114; font-weight: 700; font-size: 16px; display: flex; align-items: center; justify-content: center; gap: 10px">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B7A53" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>
-        You're in. We'll tell you when it's fixed.
-      </button>
-    </sc-if>
-
-    <div style="background: #F4F6F8; border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
-      <span style="font-size: 12px; font-weight: 700; letter-spacing: .08em; color: #5F6673">WHAT'S HAPPENING</span>
-      <p style="margin: 0; font-size: 16px; line-height: 1.5">{{ cur.summary }}</p>
-      <sc-if value="{{ curIsSot }}">
-        <button onClick="{{ toggleOrig }}" style="align-self: flex-start; border: 0; background: transparent; padding: 6px 0; color: #6D3FE0; font-weight: 600; font-size: 14px; display: flex; align-items: center; gap: 6px; min-height: 44px">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6D3FE0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h12M9 3v2M5 5c1 4 4 7 8 8M13 5c-1 4-4 7-8 8"></path><path d="m13 21 4-9 4 9M14.5 18h5"></path></svg>
-          {{ origLabel }}
-        </button>
-      </sc-if>
       <sc-if value="{{ showOrig }}">
-        <div class="vv-up" style="display: flex; flex-direction: column; gap: 8px">
+        <div class="vv-up" style="padding: 0 16px 14px; display: flex; flex-direction: column; gap: 10px">
+          <span style="font-size: 12px; color: #5F6673">From the original reports</span>
           <sc-for list="{{ originals }}" as="o" hint-placeholder-count="4">
-            <div style="display: flex; gap: 10px; align-items: flex-start; background: #FFFFFF; border-radius: 14px; padding: 10px 12px">
-              <span style="flex: none; font-size: 11px; font-weight: 700; padding: 3px 7px; border-radius: 6px; background: #F4F6F8">{{ o.lang }}</span>
+            <div style="display: flex; gap: 12px; align-items: baseline">
+              <span style="flex: none; width: 22px; font-size: 12px; font-weight: 600; color: #5F6673">{{ o.lang }}</span>
               <span dir="{{ o.dir }}" lang="{{ o.code }}" style="flex: 1; font-size: 14px; line-height: {{o.lh}}; color: #0F1114; font-family: {{o.font}}">{{ o.text }}</span>
             </div>
           </sc-for>
         </div>
       </sc-if>
-    </div>
+    </section>
+  </div>
+</div>
 
-    <div style="display: flex; flex-direction: column; gap: 4px">
-      <span style="font-size: 12px; font-weight: 700; letter-spacing: .08em; color: #5F6673; margin-bottom: 8px">STATUS</span>
-      <sc-for list="{{ curTimeline }}" as="t" hint-placeholder-count="4">
-        <div style="display: flex; gap: 14px; align-items: stretch">
-          <div style="width: 22px; display: flex; flex-direction: column; align-items: center">
-            <span style="width: 18px; height: 18px; flex: none; border-radius: 9px; background: {{t.dot}}; box-shadow: 0 0 0 {{t.halo}}px #FDF3E0"></span>
-            <sc-if value="{{ t.notLast }}"><span style="width: 2px; flex: 1; min-height: 22px; background: {{t.line}}"></span></sc-if>
-          </div>
-          <div style="flex: 1; display: flex; justify-content: space-between; padding-bottom: 14px">
-            <span style="font-weight: 600; font-size: 15px; color: {{t.fg}}">{{ t.label }}</span>
-            <span style="font-size: 13px; color: #5F6673">{{ t.date }}</span>
-          </div>
-        </div>
-      </sc-for>
-    </div>
-
-    <div style="border: 1px solid #E6E9ED; border-radius: 22px; padding: 14px 16px; display: flex; gap: 12px; align-items: flex-start">
-      <span aria-hidden="true" style="font-size: 20px">⏱️</span>
-      <div style="display: flex; flex-direction: column; gap: 4px">
-        <span style="font-size: 15px; line-height: 1.45">The city closes road reports in the Eixample in <strong>14 days</strong> on average.</span>
-        <span style="font-size: 12px; color: #5F6673">Source: IRIS open data, October 2025 to March 2026</span>
-      </div>
-    </div>
+  <!-- back it -->
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 24px 20px 30px; background: linear-gradient(180deg, rgba(255,255,255,0), #FFFFFF 32%); z-index: 5">
+    <sc-if value="{{ curNotJoined }}">
+      <button onClick="{{ toggleMeToo }}" class="vv-press" style="width: 100%; height: 56px; border: 0; border-radius: 28px; background: #0F1114; color: #FFFFFF; font-weight: 600; font-size: 16px; white-space: nowrap; display: flex; align-items: center; justify-content: center; gap: 8px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+        Me too, back this
+      </button>
+    </sc-if>
+    <sc-if value="{{ curJoined }}">
+      <button onClick="{{ toggleMeToo }}" class="vv-press" aria-label="You're backing this. Tap to undo" style="width: 100%; height: 56px; border: 0; border-radius: 28px; background: #E5F5EC; color: #0F1114; font-weight: 600; font-size: 15px; white-space: nowrap; display: flex; align-items: center; justify-content: center; gap: 8px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B7A53" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>
+        You're in. We'll tell you when it's fixed.
+      </button>
+    </sc-if>
   </div>
 </div>
 </sc-if>
@@ -873,10 +854,10 @@ class Component extends DCLogic {
     const openPin = (p) => (p.track === 'change' ? go('change') : () => { this.clear(); set({ screen: 'issue', cur: p.id, sheetOpen: false, showOrig: false }); });
     // Steps every issue climbs. Pastel placeholders until the brand colours are set.
     const STEPS = [
-      { at: 25, name: 'a petition', c: '#F4A6B8' },
-      { at: 450, name: 'the neighbourhood council', c: '#F6C76B' },
-      { at: 1300, name: 'the council agenda', c: '#8FD3B0' },
-      { at: 2600, name: 'a public hearing', c: '#9DB8F5' },
+      { at: 25, name: 'a petition', label: 'Petition', c: '#F4A6B8', note: 'At 25 it becomes a formal petition to the Eixample District, signed by name. The city has 3 months to answer.' },
+      { at: 450, name: 'the neighbourhood council', label: 'Council', c: '#F6C76B', note: 'At 450, residents can call a neighbourhood council session on it. The district has to hold it within 30 days.' },
+      { at: 1300, name: 'the council agenda', label: 'Plenary', c: '#8FD3B0', note: 'At 1,300 it goes on the agenda of the next district plenary session.' },
+      { at: 2600, name: 'a public hearing', label: 'Hearing', c: '#9DB8F5', note: 'At 2,600 the district has to hold a public hearing on it within 30 days.' },
     ];
     const prog = (p) => {
       const done = p.track === 'fix' && p.st === 3;
@@ -912,6 +893,7 @@ class Component extends DCLogic {
     const cur = PINS.find((p) => p.id === (s.cur || 'sot' ) && p.track === 'fix') || PINS[0];
     const mt = s.mt || {};
     const curIsSot = cur.id === 'sot';
+    const curStep = (() => { const done = cur.track === 'fix' && cur.st === 3; const next = STEPS.find((x) => cur.n < x.at) || STEPS[STEPS.length - 1]; return { n: cur.n, next, done }; })();
     const curJoined = curIsSot ? joined : !!mt[cur.id];
     const curBase = curIsSot ? 12 : cur.n;
     const timeline = (p) => ST.map((x, i) => ({
@@ -1002,7 +984,21 @@ class Component extends DCLogic {
       sevDots: [0, 1, 2, 3, 4].map((i) => ({ bg: i < cur.sev ? '#F0A020' : '#C4CAD2' })),
       toggleMeToo: () => (curIsSot ? set({ joined: !joined }) : set({ mt: { ...mt, [cur.id]: !curJoined } })),
       curTimeline: timeline(cur),
+      curHero: cur.id === 'sot' ? './photos/sot-hero.jpg' : cur.photo,
+      curN: curStep.n, curNext: curStep.next.at.toLocaleString('en'),
+      curToGo: curStep.done ? 'Fixed by the city' : `${(curStep.next.at - curStep.n).toLocaleString('en')} more for ${curStep.next.name}`,
+      curSteps: STEPS.map((x, i) => {
+        const prev = i === 0 ? 0 : STEPS[i - 1].at;
+        const pct = Math.max(0, Math.min(100, Math.round(((curStep.n - prev) / (x.at - prev)) * 100)));
+        return { at: x.at.toLocaleString('en'), name: x.label, c: x.c, pct, fg: pct >= 100 || x === curStep.next ? '#0F1114' : '#5F6673' };
+      }),
+      curStepNote: curStep.next.note,
+      curReports: curIsSot ? '13 reports in 4 languages' : `${cur.n} reports`,
+      origOpenStr: s.showOrig ? 'true' : 'false',
+      origRot: s.showOrig ? 180 : 0,
+      origClamp: s.showOrig ? 12 : 1,
       showOrig: !!s.showOrig && curIsSot,
+
       origLabel: s.showOrig ? 'Hide the originals' : 'AI summary of 13 reports in 4 languages. See the originals',
       toggleOrig: () => set({ showOrig: !s.showOrig }),
       originals: [
