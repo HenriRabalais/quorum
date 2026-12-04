@@ -27,7 +27,9 @@ export function NewReport({ track, authorId, onBack, onOpen }: { track: 'fix' | 
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [sentId, setSentId] = useState<string | null>(null)
+  const [pending, setPending] = useState<File | null>(null) // a photo just taken, waiting for Retake or Use photo
   const preview = useMemo(() => (file ? URL.createObjectURL(file) : null), [file])
+  const pendingUrl = useMemo(() => (pending ? URL.createObjectURL(pending) : null), [pending])
   const photo = preview ?? (category ? CATEGORY_PHOTO[category] : null)
 
   async function send() {
@@ -74,6 +76,32 @@ export function NewReport({ track, authorId, onBack, onOpen }: { track: 'fix' | 
     )
   }
 
+  // Nick's photo check (prototype screen 4b): the photo full screen, with Retake or Use photo.
+  if (pending && pendingUrl) {
+    return (
+      <div className="review">
+        <div className="review-photo" role="img" aria-label="The photo you just took" style={{ backgroundImage: `url(${pendingUrl})` }} />
+        <div className="review-fade" aria-hidden="true" />
+        <div className="review-body">
+          <div className="stack-tight" style={{ gap: 6 }}>
+            <h2 className="sheet-h">{track === 'fix' ? 'Can you see the problem clearly?' : 'Can you see the spot clearly?'}</h2>
+            <span className="review-where">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="2.2" strokeLinejoin="round" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
+              Dreta de l'Eixample
+            </span>
+          </div>
+          <div className="row" style={{ gap: 10 }}>
+            <label className="retake press">
+              Retake
+              <input type="file" accept="image/*" capture="environment" onChange={(e) => e.target.files?.[0] && setPending(e.target.files[0])} />
+            </label>
+            <button className="use-photo press" onClick={() => { setFile(pending); setPending(null) }}>Use photo</button>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
   return (
     <div className="note-page">
       <div className="note-photo" style={{ backgroundImage: preview ? `url(${preview})` : undefined }}>
@@ -84,7 +112,7 @@ export function NewReport({ track, authorId, onBack, onOpen }: { track: 'fix' | 
           <label>
             <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#5F6673" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" /><circle cx="12" cy="13" r="3.5" /></svg>
             Take a photo
-            <input type="file" accept="image/*" capture="environment" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
+            <input type="file" accept="image/*" capture="environment" onChange={(e) => e.target.files?.[0] && setPending(e.target.files[0])} />
           </label>
         )}
       </div>

@@ -7,6 +7,7 @@ import { QUIET_STYLE } from './mapStyle'
 import type { Spot } from '../../lib/types'
 import { CATEGORY_LABELS } from '../../lib/types'
 import { CATEGORY_EMOJI, CATEGORY_PHOTO, isFix, progress } from '../../lib/steps'
+import { worksUnderWay, type WorkPin } from '../../lib/cityWorks'
 
 const CENTER: [number, number] = [2.1655, 41.3955] // Eixample, Barcelona (lng, lat)
 const RING = 2 * Math.PI * 27
@@ -33,12 +34,27 @@ function pinElement(spot: Spot, onOpen: (id: string) => void) {
   return el
 }
 
+// Nick's marker for a city work under way: an orange rounded square with a hard-hat icon.
+function workElement(work: WorkPin, onOpen: (w: WorkPin) => void) {
+  const el = document.createElement('button')
+  el.className = 'work-pin'
+  el.type = 'button'
+  el.setAttribute('aria-label', `City work under way: ${work.title}`)
+  el.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18h18"/><path d="M5 18v-3a7 7 0 0 1 14 0v3"/><path d="M12 8V5"/></svg>`
+  el.addEventListener('click', () => onOpen(work))
+  return el
+}
+
+const dateEn = (d: string | null) => (d ? new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Not published')
+
 // Google Maps gestures: drag with one finger, pinch or scroll to zoom, double-tap to zoom in. No rotation, no tilt.
-function QuietMap({ spots, onOpen }: { spots: Spot[]; onOpen: (id: string) => void }) {
+function QuietMap({ spots, onOpen, works, onWork }: { spots: Spot[]; onOpen: (id: string) => void; works: WorkPin[]; onWork: (w: WorkPin) => void }) {
   const box = useRef<HTMLDivElement>(null)
   const map = useRef<maplibregl.Map | null>(null)
   const open = useRef(onOpen)
+  const openWork = useRef(onWork)
   useEffect(() => { open.current = onOpen }, [onOpen])
+  useEffect(() => { openWork.current = onWork }, [onWork])
 
   useEffect(() => {
     if (!box.current) return
@@ -71,6 +87,15 @@ function QuietMap({ spots, onOpen }: { spots: Spot[]; onOpen: (id: string) => vo
     return () => markers.forEach((mk) => mk.remove())
   }, [spots])
 
+  useEffect(() => {
+    const m = map.current
+    if (!m) return
+    const markers = works.map((w) =>
+      new maplibregl.Marker({ element: workElement(w, (x) => openWork.current(x)) }).setLngLat([w.lng, w.lat]).addTo(m),
+    )
+    return () => markers.forEach((mk) => mk.remove())
+  }, [works])
+
   return <div ref={box} className="map" />
 }
 
@@ -82,6 +107,13 @@ export function MapView({ spots, onOpen, onReport }: { spots: Spot[]; onOpen: (i
   const [sort, setSort] = useState<Sort>('popular')
   const [open, setOpen] = useState(false)
   const [choosing, setChoosing] = useState(false)
+  const [worksOn, setWorksOn] = useState(false)
+  const [works, setWorks] = useState<WorkPin[]>([])
+  const [work, setWork] = useState<WorkPin | null>(null)
+
+  useEffect(() => {
+    if (worksOn && !works.length) worksUnderWay().then(setWorks).catch(() => setWorks([]))
+  }, [worksOn, works.length])
 
   const shown = useMemo(
     () => spots.filter((s) => filter === 'all' || (filter === 'fix') === isFix(s.category)),
@@ -102,7 +134,7 @@ export function MapView({ spots, onOpen, onReport }: { spots: Spot[]; onOpen: (i
 
   return (
     <div className="home">
-      <QuietMap spots={shown} onOpen={onOpen} />
+      <QuietMap spots={shown} onOpen={onOpen} works={worksOn ? works : []} onWork={setWork} />
 
       <div className="map-overlay">
         <div className="search-pill">
@@ -121,6 +153,9 @@ export function MapView({ spots, onOpen, onReport }: { spots: Spot[]; onOpen: (i
               {label}
             </button>
           ))}
+          <button className={`chip ${worksOn ? 'on' : ''}`} aria-pressed={worksOn} onClick={() => { setWorksOn(!worksOn); setWork(null) }}>
+            In progress
+          </button>
         </div>
       </div>
 
@@ -164,6 +199,27 @@ export function MapView({ spots, onOpen, onReport }: { spots: Spot[]; onOpen: (i
           </>
         )}
       </div>
+
+      {work && (
+        <div className="choose">
+          <button className="scrim" aria-label="Close" onClick={() => setWork(null)} />
+          <div role="dialog" aria-label={work.title} className="choose-sheet">
+            <span className="grabber" aria-hidden="true" />
+            <div className="stack-tight" style={{ gap: 6 }}>
+              <span className="muted-13">The city is working on this</span>
+              <h2 className="sheet-h">{work.title}</h2>
+            </div>
+            <div className="settings" style={{ padding: '4px 16px' }}>
+              <div className="row between work-row"><span className="muted-15">Started</span><span>{dateEn(work.start)}</span></div>
+              <div className="row between work-row"><span className="muted-15">Due to finish</span><span>{dateEn(work.end)}</span></div>
+            </div>
+            <p className="muted-13">
+              From Barcelona City Council's public works open data. No need to report this.
+              {work.url && <> <a href={work.url} target="_blank" rel="noreferrer">More from the city</a></>}
+            </p>
+          </div>
+        </div>
+      )}
 
       {choosing && onReport && (
         <div className="choose">

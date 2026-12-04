@@ -180,3 +180,16 @@ img { max-width: 100%; border-radius: 10px; }
 .sent h1 { font-weight: 600; font-size: 28px; line-height: 1.15; }
 .app.bare { padding: 0; max-width: 480px; }
 .home:has(.choose) ~ .tabbar { display: none; }
+.work-pin { width: 36px; height: 36px; border: 3px solid #FFFFFF; border-radius: 10px; padding: 0; background: #F08A24; box-shadow: 0 2px 6px rgba(15,17,20,.16); display: grid; place-items: center; cursor: pointer; }
+.work-row { padding: 12px 0; font-size: 15px; gap: 12px; }
+.chips .chip { white-space: nowrap; }
+/* Photo check after the camera, from Nick's prototype (screen 4b) */
+.review { position: fixed; inset: 0; max-width: 480px; margin: 0 auto; background: #0F1114; z-index: 45; }
+.review-photo { position: absolute; inset: 0; background: #0F1114 center / cover no-repeat; animation: qFade .3s ease-out both; }
+.review-fade { position: absolute; left: 0; right: 0; bottom: 0; height: 300px; background: linear-gradient(180deg, rgba(15,17,20,0), rgba(15,17,20,.8)); }
+.review-body { position: absolute; left: 20px; right: 20px; bottom: 34px; display: flex; flex-direction: column; gap: 20px; color: #FFFFFF; animation: qUp .45s cubic-bezier(.23,1,.32,1) both; }
+.review-where { font-size: 13px; line-height: 1.4; display: flex; align-items: center; gap: 6px; }
+.retake, .use-photo { flex: 1; height: 56px; border: 0; border-radius: 28px; font-weight: 600; font-size: 15px; white-space: nowrap; display: grid; place-items: center; cursor: pointer; padding: 0; }
+.retake { background: #FFFFFF; color: #0F1114; }
+.retake input { display: none; }
+.use-photo { background: #0B7A53; color: #FFFFFF; }

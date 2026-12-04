@@ -75,3 +75,36 @@ export async function cityWorks(lat: number, lng: number, withinM = 150, distric
   // Work under way first, then the most recently finished.
   return works.sort((a, b) => (a.status === b.status ? (b.end ?? '').localeCompare(a.end ?? '') : a.status === 'under way' ? -1 : 1))
 }
+
+export interface WorkPin {
+  title: string
+  start: string | null
+  end: string | null
+  url: string | null
+  lat: number
+  lng: number
+}
+
+// Works the city has under way in the district, each placed at the middle of its outline: the map's
+// "In progress" layer, so neighbours can see what's already being done before they report it.
+export async function worksUnderWay(district = 'Eixample'): Promise<WorkPin[]> {
+  const rows = await districtRows(district)
+  const seen = new Set<string>()
+  const pins: WorkPin[] = []
+  for (const r of rows) {
+    const title = (r.titol ?? '').trim()
+    if (r.estat !== 'En execució' || !r.geometria_wgs84 || !title || seen.has(title)) continue
+    const pts = [...r.geometria_wgs84.matchAll(/(-?\d+\.\d+) (-?\d+\.\d+)/g)].map((m) => [+m[1], +m[2]])
+    if (!pts.length) continue
+    seen.add(title)
+    pins.push({
+      title,
+      start: r.data_inici,
+      end: r.data_fi,
+      url: r.url_web_obres || null,
+      lng: pts.reduce((s, p) => s + p[0], 0) / pts.length,
+      lat: pts.reduce((s, p) => s + p[1], 0) / pts.length,
+    })
+  }
+  return pins
+}
