@@ -101,6 +101,17 @@ export async function saveTicket(spotId: string, code: string): Promise<void> {
   if (error) throw error
 }
 
+// The spots a neighbour reported or backed, most recent first: the Following and You tabs.
+export async function mySpots(authorId: string): Promise<Spot[]> {
+  const { data, error } = await supabase.from('reports').select('spot_id').eq('author_id', authorId)
+  if (error) throw error
+  const ids = [...new Set((data ?? []).map((r) => r.spot_id as string))]
+  if (ids.length === 0) return []
+  const spots = await supabase.from('spots_with_counts').select('*').in('id', ids).order('last_report_at', { ascending: false })
+  if (spots.error) throw spots.error
+  return spots.data as Spot[]
+}
+
 // Calls back whenever any report, spot or proposal changes, so progress rings update live on every screen.
 export function onChanges(callback: () => void): () => void {
   const channel = supabase

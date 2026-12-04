@@ -121,3 +121,8 @@ img { max-width: 100%; border-radius: 10px; }
 .wrap { flex-wrap: wrap; }
 .report-fab { position: absolute; right: 16px; bottom: 44px; z-index: 600; height: 48px; padding: 0 18px; border: 0; border-radius: 24px; background: var(--accent); color: #fff; font-weight: 600; box-shadow: 0 4px 14px rgba(15,17,20,.2); }
 .add-more { display: block; width: 100%; margin-top: 8px; }
+.tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 800; max-width: 480px; margin: 0 auto; display: flex; background: #fff; border-top: 1px solid var(--line); padding: 6px 8px 22px; box-sizing: border-box; }
+.tabbar button { flex: 1; border: 0; background: transparent; color: var(--muted); font-weight: 600; font-size: 13px; padding: 10px 0; border-radius: 12px; }
+.tabbar button.on { color: var(--ink); background: var(--soft); }
+.tab-page { padding-bottom: 90px; }
+.sheet { padding-bottom: 90px; }

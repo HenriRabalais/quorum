@@ -7,6 +7,7 @@ import { MapView } from './features/map/MapView'
 import { SpotDetail } from './features/spot/SpotDetail'
 import { About } from './features/about/About'
 import { NewReport } from './features/report/NewReport'
+import { Following, You } from './features/you/Following'
 
 export default function App() {
   const [citizen, setCitizen] = useState<Citizen | null>(currentCitizen())
@@ -14,6 +15,7 @@ export default function App() {
   const [openId, setOpenId] = useState<string | null>(null)
   const [showAbout, setShowAbout] = useState(false)
   const [reporting, setReporting] = useState(false)
+  const [tab, setTab] = useState<'map' | 'follow' | 'you'>('map')
 
   useEffect(() => {
     const load = () => listSpots().then(setSpots)
@@ -45,8 +47,21 @@ export default function App() {
         />
       ) : openId ? (
         <SpotDetail id={openId} authorId={citizen.id} onBack={() => setOpenId(null)} />
+      ) : tab === 'follow' ? (
+        <Following citizen={citizen} onOpen={setOpenId} />
+      ) : tab === 'you' ? (
+        <You citizen={citizen} onOpen={setOpenId} />
       ) : (
         <MapView spots={spots} onOpen={setOpenId} onReport={() => setReporting(true)} />
+      )}
+      {citizen && !showAbout && !openId && !reporting && (
+        <nav className="tabbar" aria-label="Sections">
+          {([['map', 'Map'], ['follow', 'Following'], ['you', 'You']] as const).map(([id, label]) => (
+            <button key={id} className={tab === id ? 'on' : ''} aria-current={tab === id ? 'page' : undefined} onClick={() => setTab(id)}>
+              {label}
+            </button>
+          ))}
+        </nav>
       )}
     </main>
   )
