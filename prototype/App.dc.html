@@ -199,6 +199,27 @@ button:focus-visible,textarea:focus-visible{outline:3px solid #2563EB;outline-of
 </div>
 </sc-if>
 
+<!-- ================= 4b. CHECKS THE PHOTO ================= -->
+<sc-if value="{{ isReview }}">
+<div style="position: absolute; inset: 0; background: #0F1114">
+  <div class="q-fade" role="img" aria-label="The photo you just took" style="position: absolute; inset: 0; background: #0F1114 url({{ reviewPhoto }}) {{reviewPos}} / cover no-repeat"></div>
+  <div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 300px; background: linear-gradient(180deg, rgba(15,17,20,0), rgba(15,17,20,.8))"></div>
+  <div class="q-up" style="position: absolute; left: 20px; right: 20px; bottom: 34px; display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; flex-direction: column; gap: 6px; color: #FFFFFF">
+      <h2 style="margin: 0; font-weight: 600; font-size: 20px; line-height: 1.25; text-wrap: balance">{{ reviewAsk }}</h2>
+      <span style="font-size: 13px; line-height: 1.4; display: flex; align-items: center; gap: 6px">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>
+        {{ reviewWhere }}
+      </span>
+    </div>
+    <div style="display: flex; gap: 10px">
+      <button onClick="{{ retake }}" class="q-press" style="flex: 1; height: 56px; border: 0; border-radius: 28px; background: #FFFFFF; color: #0F1114; font-weight: 600; font-size: 15px; white-space: nowrap">Retake</button>
+      <button onClick="{{ usePhoto }}" class="q-press" style="flex: 1; height: 56px; border: 0; border-radius: 28px; background: #0B7A53; color: #FFFFFF; font-weight: 600; font-size: 15px; white-space: nowrap">Use photo</button>
+    </div>
+  </div>
+</div>
+</sc-if>
+
 <!-- ================= 5. ADDS A NOTE ================= -->
 <sc-if value="{{ isNote }}">
 <div style="position: absolute; inset: 0; background: #FFFFFF; display: flex; flex-direction: column">
@@ -384,7 +405,7 @@ button:focus-visible,textarea:focus-visible{outline:3px solid #2563EB;outline-of
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"startScreen":{"editor":"enum","default":"see-bins","options":["see-bins","map","map-works","choose","camera","note","sent","see-bench","issue","issue-in","follow","you"]},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"startScreen":{"editor":"enum","default":"see-bins","options":["see-bins","map","map-works","choose","camera","review","note","sent","see-bench","issue","issue-in","follow","you"]},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
   componentWillUnmount() { this.clear(); }
   clear() { (this._t || []).forEach((t) => clearTimeout(t)); this._t = []; this._armed = null; }
@@ -457,7 +478,7 @@ class Component extends DCLogic {
     const key = v.screen === 'camera' ? `camera-${v.story}` : null;
     if (key && this._armed !== key) {
       (this._t || []).forEach((t) => clearTimeout(t)); this._t = []; this._armed = key;
-      this.later(v.story === 'bench' ? 2700 : 3900, () => this.setState(v.story === 'bench' ? { screen: 'issue', cur: 'bench', voiced: { ...(this.state?.voiced || {}), bench: true } } : { screen: 'note' }));
+      this.later(v.story === 'bench' ? 2700 : 3900, () => this.setState({ screen: 'review' }));
     }
   }
   renderVals() {
@@ -465,7 +486,7 @@ class Component extends DCLogic {
     const start = this.props.startScreen || 'see-bins';
     const starts = {
       'see-bins': { screen: 'see', story: 'bins' }, map: { screen: 'map', story: 'bins' }, 'map-works': { screen: 'map', story: 'bins', worksOn: true }, choose: { screen: 'map', story: 'bins', choosing: true },
-      camera: { screen: 'camera', story: 'bins' }, note: { screen: 'note', story: 'bins' }, sent: { screen: 'sent', story: 'bins', sent: true },
+      camera: { screen: 'camera', story: 'bins' }, review: { screen: 'review', story: 'bins' }, note: { screen: 'note', story: 'bins' }, sent: { screen: 'sent', story: 'bins', sent: true },
       'see-bench': { screen: 'see', story: 'bench' }, issue: { screen: 'issue', story: 'bench', cur: 'bench' },
       'issue-in': { screen: 'issue', story: 'bench', cur: 'bench', voiced: { bench: true } },
       follow: { screen: 'follow', story: 'bins', sent: true }, you: { screen: 'you', story: 'bins', sent: true },
@@ -566,14 +587,20 @@ class Component extends DCLogic {
     if (camFlow) setTimeout(() => this.arm(), 0); else if (this._armed) this._armed = null;
     return {
       isSee: screen === 'see', isMap: screen === 'map', isCamera: screen === 'camera', isNote: screen === 'note', isSent: screen === 'sent',
-      isIssue: screen === 'issue', isFollow: screen === 'follow', isYou: screen === 'you',
+      isIssue: screen === 'issue', isReview: screen === 'review', isFollow: screen === 'follow', isYou: screen === 'you',
       seeVideo: story === 'bench' ? './media/see-bench.mp4' : './media/see-bins.mp4',
       seePoster: story === 'bench' ? './photos/bench-spot.jpg' : './photos/bins.jpg',
       seeAria: story === 'bench' ? 'Walking up to the planters on Passeig de Sant Joan' : 'Walking up to full bins on Carrer de Provença',
       seeLine: story === 'bench' ? 'Nowhere to sit here. A bench would help.' : 'These bins are full again.',
       camVideo: story === 'bench' ? './media/camera-bench.mp4' : './media/camera-bins.mp4',
       camLoop: screen === 'camera' && !camFlow, camOnce: camFlow,
-      camSkip: () => { this.clear(); set(story === 'bench' ? { screen: 'issue', cur: 'bench', voiced: { ...voiced, bench: true } } : { screen: 'note' }); },
+      camSkip: () => { this.clear(); set({ screen: 'review' }); },
+      reviewPhoto: story === 'bench' ? './photos/bench-spot.jpg' : './photos/bins.jpg',
+      reviewPos: story === 'bench' ? 'center' : 'center 70%',
+      reviewAsk: story === 'bench' ? 'Can you see the spot clearly?' : 'Can you see the problem clearly?',
+      reviewWhere: story === 'bench' ? 'Passeig de Sant Joan, 98' : 'Carrer de Provença, 290',
+      retake: () => { this.clear(); set({ screen: 'camera' }); },
+      usePhoto: () => { this.clear(); set(story === 'bench' ? { screen: 'issue', cur: 'bench', voiced: { ...voiced, bench: true } } : { screen: 'note' }); },
       openQuorum: () => { this.clear(); set({ screen: 'map', sheetOpen: false, choosing: false, justOpened: true }); },
       mapOpenCls: s.justOpened && screen === 'map' ? 'q-open' : '',
       works: worksOn ? WORKS.map((w) => ({ ...w, t: at(w.mx, w.my, 18), open: () => { if (this._moved) { this._moved = false; return; } set({ work: w.id }); } })) : [],

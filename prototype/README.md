@@ -13,7 +13,7 @@ Open `App.dc.html` (or `FixSee.dc.html`) to play the whole flow. Each other file
 
 | Story | Steps |
 |---|---|
-| Fix: full bins | `FixSee` sees an issue (Nick's video), `FixMap` opens Quorum, `FixChoose` fix or change, `FixCamera` takes a photo (screen recording), `FixNote` adds a note, `FixSent` sent |
+| Fix: full bins | `FixSee` sees an issue (Nick's video), `FixMap` opens Quorum, `FixChoose` fix or change, `FixCamera` takes a photo (screen recording), `FixReview` checks the photo (retake or use it), `FixNote` adds a note, `FixSent` sent |
 | Vote: a bench | `VoteSee` sees a spot (Nick's video), `VoteIssue` opens the issue, `VoteIn` adds their voice, which tips it to a petition at 25 |
 | Tabs | `Following`, `You` |
 
