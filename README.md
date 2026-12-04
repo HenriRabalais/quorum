@@ -7,8 +7,10 @@ data model are in the team hub artifact.
 ## Run it
 
 1. `npm install`
-2. Copy `.env.example` to `.env.local` and paste in the Supabase URL and anon key (Henri has them).
-3. `npm run dev`, then open the address it prints.
+2. `npm run dev`, then open the address it prints.
+
+`.env` holds the Supabase URL and public key. That key is meant to ship inside the app, and the
+database rules decide what it can do.
 
 Everyone's app talks to the same Supabase database, so a report one person adds shows up on every
 screen within a second.
