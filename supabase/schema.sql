@@ -54,6 +54,10 @@ create table if not exists proposals (
   created_at timestamptz not null default now()
 );
 
+-- The formal petition letter in Catalan. One proposal per spot.
+alter table proposals add column if not exists letter text;
+create unique index if not exists proposals_spot_uniq on proposals(spot_id);
+
 create index if not exists reports_spot_idx on reports(spot_id);
 
 -- Spots with their counts: read the map and feed from this.

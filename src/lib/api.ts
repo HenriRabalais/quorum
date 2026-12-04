@@ -70,12 +70,31 @@ export async function getProposal(spotId: string): Promise<Proposal | null> {
   return data as Proposal | null
 }
 
-// Calls back whenever any report or spot changes, so progress rings update live on every screen.
+// Asks Claude to draft the proposal for a spot that reached its threshold. Returns the saved proposal;
+// calling it again returns the same one.
+export async function draftProposal(spotId: string): Promise<Proposal> {
+  const { data, error } = await supabase.functions.invoke('draft-proposal', { body: { spot_id: spotId } })
+  if (error) throw error
+  if (data?.error) throw new Error(data.error)
+  return data as Proposal
+}
+
+// Simulated filing: marks the proposal and its spot as sent. Nothing leaves the app.
+export async function sendProposal(proposal: Proposal): Promise<void> {
+  const sentAt = new Date().toISOString()
+  const { error } = await supabase.from('proposals').update({ status: 'sent', sent_at: sentAt }).eq('id', proposal.id)
+  if (error) throw error
+  const spot = await supabase.from('spots').update({ status: 'sent' }).eq('id', proposal.spot_id)
+  if (spot.error) throw spot.error
+}
+
+// Calls back whenever any report, spot or proposal changes, so progress rings update live on every screen.
 export function onChanges(callback: () => void): () => void {
   const channel = supabase
     .channel(`groundswell-${crypto.randomUUID()}`)
     .on('postgres_changes', { event: '*', schema: 'public', table: 'reports' }, callback)
     .on('postgres_changes', { event: '*', schema: 'public', table: 'spots' }, callback)
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'proposals' }, callback)
     .subscribe()
   return () => {
     supabase.removeChannel(channel)

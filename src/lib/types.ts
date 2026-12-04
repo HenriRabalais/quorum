@@ -62,6 +62,7 @@ export interface Proposal {
   summary: string
   asks: string[]
   evidence: { voice?: number; photo?: number; text?: number }
+  letter: string | null
   status: 'draft' | 'sent'
   sent_at: string | null
   created_at: string

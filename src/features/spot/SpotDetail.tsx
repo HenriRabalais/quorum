@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { getSpot, listReports, onChanges } from '../../lib/api'
 import type { Report, Spot } from '../../lib/types'
 import { Capture } from './Capture'
+import { ProposalView } from '../proposal/ProposalView'
 
 export function SpotDetail({ id, authorId, onBack }: { id: string; authorId?: string; onBack: () => void }) {
   const [spot, setSpot] = useState<Spot | null>(null)
@@ -29,6 +30,7 @@ export function SpotDetail({ id, authorId, onBack }: { id: string; authorId?: st
         <span className="ring">{spot.report_count}</span>
         <span>{left > 0 ? `${left} more voice${left === 1 ? '' : 's'} sends this to the city.` : `Threshold reached: ${spot.status}.`}</span>
       </div>
+      <ProposalView spot={spot} />
       {adding ? (
         <Capture spot={spot} authorId={authorId} onDone={() => setAdding(false)} />
       ) : (
