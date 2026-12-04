@@ -358,12 +358,11 @@ The city must answer within three months.
    the regulation's own steps for the spot's barri and district.
 4. **Anonymity.** Backers are anonymous in the app by default and can show their name; the city always
    receives real names, with confidentiality requested for those who chose anonymity.
+5. **Data controller.** For the prototype, the three team members are named as responsible for the data,
+   with a contact email. A real launch names a legal entity, such as an association or a company.
 
 ## Open questions for Henri
 
-1. **Data controller.** The GDPR defines the party responsible for data as a person or an organisation, so
-   "the app" cannot be it. Recommended: the three team members, with a contact email, for the prototype,
-   and a legal entity (an association or a company) for a real launch.
-2. **Padró check.** The app cannot query the padró itself (*inferred*: no public service for it was found).
+1. **Padró check.** The app cannot query the padró itself (*inferred*: no public service for it was found).
    Verifying backers needs either the city's own check, as Decidim does, or a national e-ID such as Cl@ve.
    Which to aim for is open.
