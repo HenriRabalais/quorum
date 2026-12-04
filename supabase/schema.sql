@@ -174,3 +174,10 @@ create policy "read report media"   on storage.objects for select using (bucket_
 do $$ begin
   alter publication supabase_realtime add table spots, reports, proposals;
 exception when duplicate_object then null; end $$;
+
+-- When a spot moves to drafting, ask the draft-proposal function for its proposal. Runs on the server,
+-- so the draft starts whatever screen anyone has open. The key is the app's public key.
+create extension if not exists pg_net;
+create or replace function request_proposal() returns trigger language plpgsql security definer set search_path = public as $$ begin perform net.http_post(url := 'https://mwsvqcyhisaxxwvwznvm.supabase.co/functions/v1/draft-proposal', headers := jsonb_build_object('Content-Type', 'application/json', 'Authorization', 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im13c3ZxY3loaXNheHh3dnd6bnZtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzOTkyMzAsImV4cCI6MjExMTk3NTIzMH0.2bih8FjmFFDjK3W5iT4oQUv9jyKE8sC_GJY09HX8MLM'), body := jsonb_build_object('spot_id', new.id), timeout_milliseconds := 120000); return new; end $$;
+drop trigger if exists spots_drafting on spots;
+create trigger spots_drafting after update of status on spots for each row when (new.status = 'drafting' and old.status is distinct from 'drafting') execute function request_proposal();

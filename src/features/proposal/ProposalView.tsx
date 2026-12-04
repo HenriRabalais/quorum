@@ -16,15 +16,19 @@ export function ProposalView({ spot }: { spot: Spot }) {
     return onChanges(load)
   }, [spot.id])
 
-  // The spot just reached its threshold and has no proposal yet: ask Claude for one.
+  // The database asks Claude for the proposal as soon as the spot reaches its threshold, and it
+  // arrives here live. If nothing has arrived after 75 seconds, ask again from the app.
   useEffect(() => {
     if (spot.status !== 'drafting' || proposal || drafting) return
-    setDrafting(true)
-    setError(null)
-    draftProposal(spot.id)
-      .then(setProposal)
-      .catch((e) => setError(e.message ?? String(e)))
-      .finally(() => setDrafting(false))
+    const timer = setTimeout(() => {
+      setDrafting(true)
+      setError(null)
+      draftProposal(spot.id)
+        .then(setProposal)
+        .catch((e) => setError(e.message ?? String(e)))
+        .finally(() => setDrafting(false))
+    }, 75_000)
+    return () => clearTimeout(timer)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [spot.id, spot.status, proposal])
 
@@ -33,7 +37,7 @@ export function ProposalView({ spot }: { spot: Spot }) {
   if (!proposal) {
     return (
       <div className="card stack-tight">
-        <strong>{drafting ? 'Drafting the proposal to the city…' : 'Proposal'}</strong>
+        <strong>Drafting the proposal to the city…</strong>
         <span className="muted">
           {error ? `Couldn't draft it: ${error}` : `Claude is turning ${spot.report_count} voices into a formal petition.`}
         </span>
