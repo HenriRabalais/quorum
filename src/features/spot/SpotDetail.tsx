@@ -7,6 +7,7 @@ import { CATEGORY_PHOTO, CITY_DAYS, STEPS, isFix } from '../../lib/steps'
 import { Capture } from './Capture'
 import { ProposalView } from '../proposal/ProposalView'
 import { CityWorksView } from '../city/CityWorksView'
+import { RepairRoute } from './RepairRoute'
 
 const KIND_LABEL = { photo: 'Photo', voice: 'Voice', text: 'Note' }
 
@@ -67,6 +68,8 @@ export function SpotDetail({ id, authorId, onBack }: { id: string; authorId?: st
               {n} neighbour{n === 1 ? '' : 's'} backed this, and the city fixed it.
             </span>
           </section>
+        ) : isFix(spot.category) ? (
+          <RepairRoute spot={spot} />
         ) : (
           <section className="panel steps" aria-label="Progress">
             <div className="row between steps-head">
@@ -147,7 +150,7 @@ export function SpotDetail({ id, authorId, onBack }: { id: string; authorId?: st
           ) : (
             <button className="back-btn" onClick={() => setAdding(true)}>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="2.8" strokeLinecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
-              Me too, back this
+              {isFix(spot.category) ? "Me too, I've seen it" : 'Me too, back this'}
             </button>
           )}
         </div>

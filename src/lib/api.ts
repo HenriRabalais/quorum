@@ -1,6 +1,6 @@
 // Every database call the app makes. Add new ones here so the three of us share one list.
 import { supabase, MEDIA_BUCKET } from './supabase'
-import type { Category, Proposal, Report, ReportKind, Spot } from './types'
+import type { Category, CityTicket, Proposal, Report, ReportKind, Spot } from './types'
 
 export async function listSpots(): Promise<Spot[]> {
   const { data, error } = await supabase.from('spots_with_counts').select('*').order('last_report_at', { ascending: false })
@@ -88,6 +88,19 @@ export async function sendProposal(proposal: Proposal): Promise<void> {
   if (spot.error) throw spot.error
 }
 
+// The tracking number (codi IRIS) the city gave back for a repair, if a neighbour has added it.
+export async function getTicket(spotId: string): Promise<CityTicket | null> {
+  const { data, error } = await supabase.from('city_tickets').select('*').eq('spot_id', spotId).maybeSingle()
+  if (error) throw error
+  return data as CityTicket | null
+}
+
+// Records the codi IRIS for a repair filed through the city's own channels. One ticket per spot.
+export async function saveTicket(spotId: string, code: string): Promise<void> {
+  const { error } = await supabase.from('city_tickets').upsert({ spot_id: spotId, code: code.trim() })
+  if (error) throw error
+}
+
 // Calls back whenever any report, spot or proposal changes, so progress rings update live on every screen.
 export function onChanges(callback: () => void): () => void {
   const channel = supabase
@@ -95,6 +108,7 @@ export function onChanges(callback: () => void): () => void {
     .on('postgres_changes', { event: '*', schema: 'public', table: 'reports' }, callback)
     .on('postgres_changes', { event: '*', schema: 'public', table: 'spots' }, callback)
     .on('postgres_changes', { event: '*', schema: 'public', table: 'proposals' }, callback)
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'city_tickets' }, callback)
     .subscribe()
   return () => {
     supabase.removeChannel(channel)

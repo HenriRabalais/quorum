@@ -24,19 +24,23 @@ export const CITY_DAYS: Partial<Record<Category, { days: number; what: string }>
   repair: { days: 2, what: 'road repair requests' },
 }
 export const FIXED_COLOR = '#0B7A53'
+export const REPAIR_COLOR = '#9DB8F5'
+
+// Repairs go to the city's own incident service; the rest are changes neighbours want.
+export const FIX_CATEGORIES: Category[] = ['lighting', 'litter', 'vandalism', 'fallen_tree', 'repair']
+export const isFix = (c: Category) => FIX_CATEGORIES.includes(c)
 
 // Where a spot stands: the next step, how far along it is, and a line to show.
-export function progress(spot: Pick<Spot, 'report_count' | 'status'>) {
+export function progress(spot: Pick<Spot, 'report_count' | 'status' | 'category'>) {
   const n = spot.report_count
   if (spot.status === 'fixed') return { pct: 100, color: FIXED_COLOR, label: 'Fixed by the city' }
+  // Repairs go to the city's incident service, where one report is enough: no ladder to climb.
+  if (isFix(spot.category)) return { pct: 100, color: REPAIR_COLOR, label: "For the city's repair service" }
   const next = STEPS.find((s) => n < s.at) ?? STEPS[STEPS.length - 1]
   const pct = Math.min(100, Math.round((n / next.at) * 100))
   return { pct, color: next.color, label: `${n} of ${next.at.toLocaleString('en')} for ${next.name}` }
 }
 
-// Repairs go to the city's own incident service; the rest are changes neighbours want.
-export const FIX_CATEGORIES: Category[] = ['lighting', 'litter', 'vandalism', 'fallen_tree', 'repair']
-export const isFix = (c: Category) => FIX_CATEGORIES.includes(c)
 
 export const CATEGORY_EMOJI: Record<Category, string> = {
   crossing: '🚸', bike_lane: '🚲', lighting: '💡', litter: '🗑️', vandalism: '🎨', fallen_tree: '🌳', repair: '🚧', other: '📍',

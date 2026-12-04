@@ -73,3 +73,11 @@ export interface Proposal {
   sent_at: string | null
   created_at: string
 }
+
+// A repair filed with the city's incident service (IRIS), which has no API: a neighbour files it through the
+// city's own channels and adds the tracking number the city gives back.
+export interface CityTicket {
+  spot_id: string
+  code: string
+  filed_at: string
+}

@@ -114,11 +114,13 @@ begin
   return v_report;
 end $$;
 
--- When a spot reaches its threshold it moves to drafting, which is the cue to draft the proposal.
+-- When a spot asking for a change reaches its threshold it moves to drafting, which is the cue to draft the
+-- proposal. Repairs go to the city's incident service (IRIS) instead, so they never draft a petition.
 create or replace function mark_spot_drafting() returns trigger language plpgsql as $$
 begin
   update spots set status = 'drafting'
     where id = new.spot_id and status = 'open'
+      and category not in ('lighting', 'litter', 'vandalism', 'fallen_tree', 'repair')
       and (select count(*) from reports where spot_id = new.spot_id) >= threshold;
   return new;
 end $$;
@@ -127,16 +129,25 @@ drop trigger if exists reports_threshold on reports;
 create trigger reports_threshold after insert on reports
   for each row execute function mark_spot_drafting();
 
+-- A repair filed with the city's incident service: the tracking number (codi IRIS) the city gave back.
+-- IRIS has no API, so a neighbour files through the city's own channels and adds the number here.
+create table if not exists city_tickets (
+  spot_id uuid primary key references spots(id) on delete cascade,
+  code text not null,
+  filed_at timestamptz not null default now()
+);
+
 -- Row-level security: open for the prototype.
 alter table citizens  enable row level security;
 alter table spots     enable row level security;
 alter table reports   enable row level security;
 alter table proposals enable row level security;
+alter table city_tickets enable row level security;
 
 do $$
 declare t text;
 begin
-  foreach t in array array['citizens','spots','reports','proposals'] loop
+  foreach t in array array['citizens','spots','reports','proposals','city_tickets'] loop
     execute format('drop policy if exists "prototype read" on %I', t);
     execute format('drop policy if exists "prototype write" on %I', t);
     execute format('drop policy if exists "prototype update" on %I', t);
@@ -156,7 +167,7 @@ $$;
 
 -- Let the app's public key reach the tables, view and functions.
 grant usage on schema public to anon, authenticated;
-grant select, insert, update on citizens, spots, reports, proposals to anon, authenticated;
+grant select, insert, update on citizens, spots, reports, proposals, city_tickets to anon, authenticated;
 grant select on spots_with_counts to anon, authenticated;
 grant execute on function distance_m, nearby_spots, add_report, reset_demo to anon, authenticated;
 
@@ -173,6 +184,9 @@ create policy "read report media"   on storage.objects for select using (bucket_
 -- Live updates so the progress ring ticks from 24 to 25 on every screen.
 do $$ begin
   alter publication supabase_realtime add table spots, reports, proposals;
+exception when duplicate_object then null; end $$;
+do $$ begin
+  alter publication supabase_realtime add table city_tickets;
 exception when duplicate_object then null; end $$;
 
 -- When a spot moves to drafting, ask the draft-proposal function for its proposal. Runs on the server,

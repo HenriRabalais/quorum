@@ -112,3 +112,7 @@ img { max-width: 100%; border-radius: 10px; }
 .work-title a { color: inherit; }
 .work-cost { color: var(--ink); font-weight: 600; }
 .fixed-panel { padding: 16px; display: flex; flex-direction: column; gap: 4px; background: #E5F5EC; color: #0B5A3E; }
+.route { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.route-btn { display: flex; align-items: center; justify-content: center; height: 48px; border-radius: 24px; background: var(--accent); color: #fff; font-weight: 600; text-decoration: none; }
+.route-code { gap: 8px; }
+.route-code input { flex: 1; min-width: 0; background: #fff; }
