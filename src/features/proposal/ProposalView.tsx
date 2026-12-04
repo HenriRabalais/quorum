@@ -33,6 +33,7 @@ export function ProposalView({ spot }: { spot: Spot }) {
   }, [spot.id, spot.status, proposal])
 
   if (spot.status === 'open') return null
+  if (!proposal && spot.status !== 'drafting') return null
 
   if (!proposal) {
     return (

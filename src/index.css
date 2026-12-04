@@ -111,3 +111,4 @@ img { max-width: 100%; border-radius: 10px; }
 .work { display: flex; flex-direction: column; gap: 2px; font-size: 14px; line-height: 1.4; }
 .work-title a { color: inherit; }
 .work-cost { color: var(--ink); font-weight: 600; }
+.fixed-panel { padding: 16px; display: flex; flex-direction: column; gap: 4px; background: #E5F5EC; color: #0B5A3E; }

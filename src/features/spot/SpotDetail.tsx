@@ -60,29 +60,38 @@ export function SpotDetail({ id, authorId, onBack }: { id: string; authorId?: st
           )}
         </div>
 
-        <section className="panel steps" aria-label="Progress">
-          <div className="row between steps-head">
-            <span>
-              <span className="steps-n">{n}</span>
-              <span className="muted">/{next.at.toLocaleString('en')}</span>
+        {spot.status === 'fixed' ? (
+          <section className="panel fixed-panel" aria-label="Fixed">
+            <strong>Fixed by the city</strong>
+            <span className="small">
+              {n} neighbour{n === 1 ? '' : 's'} backed this, and the city fixed it.
             </span>
-            <span className="steps-togo">{toGo > 0 ? `${toGo.toLocaleString('en')} more for ${next.name}` : `Ready for ${next.name}`}</span>
-          </div>
-          <div className="steps-grid">
-            {STEPS.map((s, i) => {
-              const prev = i === 0 ? 0 : STEPS[i - 1].at
-              const pct = Math.max(0, Math.min(100, Math.round(((n - prev) / (s.at - prev)) * 100)))
-              return (
-                <div key={s.at} className="step">
-                  <span className="bar big"><span style={{ width: `${pct}%`, background: s.color }} /></span>
-                  <span className={`step-at ${pct >= 100 || s === next ? 'on' : ''}`}>{s.at.toLocaleString('en')}</span>
-                  <span className="step-name">{s.label}</span>
-                </div>
-              )
-            })}
-          </div>
-          <p className="muted small">{next.note}</p>
-        </section>
+          </section>
+        ) : (
+          <section className="panel steps" aria-label="Progress">
+            <div className="row between steps-head">
+              <span>
+                <span className="steps-n">{n}</span>
+                <span className="muted">/{next.at.toLocaleString('en')}</span>
+              </span>
+              <span className="steps-togo">{toGo > 0 ? `${toGo.toLocaleString('en')} more for ${next.name}` : `Ready for ${next.name}`}</span>
+            </div>
+            <div className="steps-grid">
+              {STEPS.map((s, i) => {
+                const prev = i === 0 ? 0 : STEPS[i - 1].at
+                const pct = Math.max(0, Math.min(100, Math.round(((n - prev) / (s.at - prev)) * 100)))
+                return (
+                  <div key={s.at} className="step">
+                    <span className="bar big"><span style={{ width: `${pct}%`, background: s.color }} /></span>
+                    <span className={`step-at ${pct >= 100 || s === next ? 'on' : ''}`}>{s.at.toLocaleString('en')}</span>
+                    <span className="step-name">{s.label}</span>
+                  </div>
+                )
+              })}
+            </div>
+            <p className="muted small">{next.note}</p>
+          </section>
+        )}
 
         <ProposalView spot={spot} />
 
@@ -128,7 +137,7 @@ export function SpotDetail({ id, authorId, onBack }: { id: string; authorId?: st
         )}
       </div>
 
-      {!adding && (
+      {!adding && spot.status !== 'fixed' && (
         <div className="back-it">
           {joined ? (
             <div className="back-btn joined" role="status">
