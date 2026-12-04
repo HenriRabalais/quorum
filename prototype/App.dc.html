@@ -90,13 +90,13 @@ button:focus-visible,textarea:focus-visible{outline:3px solid #2563EB;outline-of
     </div>
   </div>
 
-  <button onClick="{{ openChoose }}" aria-label="Report something here" class="q-press" style="position: absolute; right: 16px; bottom: {{fabB}}px; width: 56px; height: 56px; border-radius: 28px; border: 0; background: #0F1114; box-shadow: 0 2px 8px rgba(15,17,20,.16); display: grid; place-items: center; transition: bottom .35s cubic-bezier(.23,1,.32,1)">
+  <button data-q-fab onClick="{{ openChoose }}" aria-label="Report something here" class="q-press" style="position: absolute; right: 16px; bottom: {{fabB}}px; width: 56px; height: 56px; border-radius: 28px; border: 0; background: #0F1114; box-shadow: 0 2px 8px rgba(15,17,20,.16); display: grid; place-items: center; transition: bottom .35s cubic-bezier(.23,1,.32,1)">
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
   </button>
 
   <!-- drawer -->
-  <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 700px; transform: translateY({{sheetY}}px); transition: transform .35s cubic-bezier(.23,1,.32,1); background: #FFFFFF; border-radius: 28px 28px 0 0; box-shadow: 0 -2px 12px rgba(15,17,20,.08); overflow: hidden; z-index: 10">
-    <button onClick="{{ toggleSheet }}" aria-expanded="{{ sheetOpenStr }}" aria-label="{{ sheetAria }}" style="width: 100%; height: 76px; border: 0; background: transparent; padding: 8px 20px 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left">
+  <div data-q-drawer="{{sheetOpenStr}}" style="position: absolute; left: 0; right: 0; bottom: 0; height: 700px; transform: translateY({{sheetY}}px); transition: transform .35s cubic-bezier(.23,1,.32,1); background: #FFFFFF; border-radius: 28px 28px 0 0; box-shadow: 0 -2px 12px rgba(15,17,20,.08); overflow: hidden; z-index: 10">
+    <button data-q-handle onClick="{{ toggleSheet }}" aria-expanded="{{ sheetOpenStr }}" aria-label="{{ sheetAria }}" style="width: 100%; height: 76px; border: 0; background: transparent; touch-action: none; cursor: grab; padding: 8px 20px 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left">
       <span style="align-self: center; width: 36px; height: 5px; border-radius: 3px; background: #D5DAE0; margin-bottom: 10px"></span>
       <span style="font-weight: 600; font-size: 20px; line-height: 1.25">Dreta de l'Eixample</span>
       <span style="font-size: 13px; line-height: 1.4; color: #5F6673">{{ sheetSub }}</span>
@@ -137,8 +137,8 @@ button:focus-visible,textarea:focus-visible{outline:3px solid #2563EB;outline-of
 
   <sc-if value="{{ workOpen }}">
     <div style="position: absolute; inset: 0; z-index: 30">
-      <button onClick="{{ closeWork }}" aria-label="Close" class="q-fade" style="position: absolute; inset: 0; border: 0; background: rgba(15,17,20,.32)"></button>
-      <div role="dialog" aria-label="{{ work.title }}" class="q-sheet" style="position: absolute; left: 0; right: 0; bottom: 0; background: #FFFFFF; border-radius: 28px 28px 0 0; padding: 10px 20px 34px; display: flex; flex-direction: column; gap: 16px">
+      <button data-q-backdrop onClick="{{ closeWork }}" aria-label="Close" class="q-fade" style="position: absolute; inset: 0; border: 0; background: rgba(15,17,20,.32)"></button>
+      <div role="dialog" aria-label="{{ work.title }}" data-q-sheet class="q-sheet" style="touch-action: none; position: absolute; left: 0; right: 0; bottom: 0; background: #FFFFFF; border-radius: 28px 28px 0 0; padding: 10px 20px 34px; display: flex; flex-direction: column; gap: 16px">
         <span aria-hidden="true" style="align-self: center; width: 36px; height: 5px; border-radius: 3px; background: #D5DAE0"></span>
         <div style="display: flex; flex-direction: column; gap: 6px">
           <span style="font-size: 13px; color: #5F6673">The city is working on this</span>
@@ -157,8 +157,8 @@ button:focus-visible,textarea:focus-visible{outline:3px solid #2563EB;outline-of
   <!-- 3. fix or change? -->
   <sc-if value="{{ choosing }}">
     <div style="position: absolute; inset: 0; z-index: 30">
-      <button onClick="{{ closeChoose }}" aria-label="Close" class="q-fade" style="position: absolute; inset: 0; border: 0; background: rgba(15,17,20,.32)"></button>
-      <div role="dialog" aria-label="What did you notice?" class="q-sheet" style="position: absolute; left: 0; right: 0; bottom: 0; background: #FFFFFF; border-radius: 28px 28px 0 0; padding: 10px 20px 34px; display: flex; flex-direction: column; gap: 16px">
+      <button data-q-backdrop onClick="{{ closeChoose }}" aria-label="Close" class="q-fade" style="position: absolute; inset: 0; border: 0; background: rgba(15,17,20,.32)"></button>
+      <div role="dialog" aria-label="What did you notice?" data-q-sheet class="q-sheet" style="touch-action: none; position: absolute; left: 0; right: 0; bottom: 0; background: #FFFFFF; border-radius: 28px 28px 0 0; padding: 10px 20px 34px; display: flex; flex-direction: column; gap: 16px">
         <span aria-hidden="true" style="align-self: center; width: 36px; height: 5px; border-radius: 3px; background: #D5DAE0"></span>
         <div style="display: flex; flex-direction: column; gap: 4px">
           <h2 style="margin: 0; font-weight: 600; font-size: 20px; line-height: 1.25">What did you notice?</h2>
@@ -374,8 +374,12 @@ button:focus-visible,textarea:focus-visible{outline:3px solid #2563EB;outline-of
           <span style="font-weight: 600; font-size: 15px; line-height: 1.3">{{ it.title }}</span>
           <span style="font-size: 13px; line-height: 1.4; color: #5F6673">{{ it.status }}</span>
         </span>
+        <button onClick="{{ it.askDelete }}" aria-label="Options for {{ it.title }}" style="width: 44px; height: 44px; flex: none; border: 0; border-radius: 22px; background: transparent; display: grid; place-items: center">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#5F6673" aria-hidden="true"><circle cx="5" cy="12" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="19" cy="12" r="2"></circle></svg>
+        </button>
       </div>
     </sc-for>
+    <sc-if value="{{ noMine }}"><p style="margin: 0; font-size: 15px; line-height: 1.4; color: #5F6673">Nothing reported yet.</p></sc-if>
   </div>
   <div style="display: flex; flex-direction: column; gap: 12px">
     <h2 style="margin: 0; font-weight: 600; font-size: 15px">Settings</h2>
@@ -392,6 +396,34 @@ button:focus-visible,textarea:focus-visible{outline:3px solid #2563EB;outline-of
     </div>
   </div>
 </div>
+</sc-if>
+
+<!-- ================= DELETE A REPORT ================= -->
+<sc-if value="{{ deleting }}">
+  <div style="position: absolute; inset: 0; z-index: 40">
+    <button data-q-backdrop onClick="{{ cancelDelete }}" aria-label="Cancel" class="q-fade" style="position: absolute; inset: 0; border: 0; background: rgba(15,17,20,.32)"></button>
+    <div role="dialog" aria-label="Delete this report?" data-q-sheet class="q-sheet" style="touch-action: none; position: absolute; left: 0; right: 0; bottom: 0; background: #FFFFFF; border-radius: 28px 28px 0 0; padding: 10px 20px 34px; display: flex; flex-direction: column; gap: 20px">
+      <span aria-hidden="true" style="align-self: center; width: 36px; height: 5px; border-radius: 3px; background: #D5DAE0"></span>
+      <div style="display: flex; gap: 14px; align-items: center">
+        <span aria-hidden="true" style="width: 64px; height: 64px; flex: none; border-radius: 14px; background: #ECEFF3 url({{ delItem.photo }}) center / cover no-repeat"></span>
+        <span style="display: flex; flex-direction: column; gap: 4px">
+          <span style="font-weight: 600; font-size: 20px; line-height: 1.25">Delete this report?</span>
+          <span style="font-size: 15px; line-height: 1.4; color: #5F6673">{{ delItem.title }}</span>
+        </span>
+      </div>
+      <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #5F6673; text-wrap: pretty">Your photo and note come off the map. Neighbours who added their voice keep theirs.</p>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <button onClick="{{ confirmDelete }}" class="q-press" style="height: 56px; border: 0; border-radius: 28px; background: #C62828; color: #FFFFFF; font-weight: 600; font-size: 15px; white-space: nowrap">Delete report</button>
+        <button onClick="{{ cancelDelete }}" class="q-press" style="height: 56px; border: 0; border-radius: 28px; background: #F2F4F7; color: #0F1114; font-weight: 600; font-size: 15px; white-space: nowrap">Keep it</button>
+      </div>
+    </div>
+  </div>
+</sc-if>
+<sc-if value="{{ undoShow }}">
+  <div role="status" class="q-up" style="position: absolute; left: 20px; right: 20px; bottom: 104px; z-index: 35; height: 52px; border-radius: 26px; background: #0F1114; color: #FFFFFF; display: flex; align-items: center; justify-content: space-between; padding: 0 8px 0 20px; box-sizing: border-box">
+    <span style="font-size: 15px">Report deleted</span>
+    <button onClick="{{ undoDelete }}" style="height: 40px; padding: 0 14px; border: 0; border-radius: 20px; background: transparent; color: #FFFFFF; font-weight: 600; font-size: 15px">Undo</button>
+  </div>
 </sc-if>
 
 <!-- ================= TAB BAR ================= -->
@@ -411,7 +443,7 @@ button:focus-visible,textarea:focus-visible{outline:3px solid #2563EB;outline-of
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"startScreen":{"editor":"enum","default":"see-bins","options":["see-bins","map","map-works","choose","camera","review","note","sent","see-bench","issue","issue-in","follow","you"]},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"startScreen":{"editor":"enum","default":"see-bins","options":["see-bins","map","map-works","choose","camera","review","note","sent","see-bench","issue","issue-in","follow","you","you-delete"]},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
   componentWillUnmount() { this.clear(); }
   clear() { (this._t || []).forEach((t) => clearTimeout(t)); this._t = []; this._armed = null; }
@@ -477,6 +509,52 @@ class Component extends DCLogic {
     el.addEventListener('dblclick', (e) => { const p = local(e); this.zoomAt(p.x, p.y, 2); this.paint(el, true); });
     this.paint(el);
   }
+  // Drawers follow the finger. The map drawer drags between closed and open and snaps by position or a flick;
+  // a tap on its handle still toggles it. Other sheets drag down to close.
+  bindDrags() {
+    const ease = 'transform .35s cubic-bezier(.23,1,.32,1)';
+    const drag = (handle, onMove, onEnd) => {
+      let y0 = null, last = 0, lastT = 0, v = 0, moved = false;
+      handle.addEventListener('pointerdown', (e) => { if (e.button > 0) return; y0 = e.clientY; last = e.clientY; lastT = performance.now(); v = 0; moved = false; handle._qPid = e.pointerId; });
+      handle.addEventListener('pointermove', (e) => {
+        if (y0 === null) return;
+        const dy = e.clientY - y0; if (Math.abs(dy) > 6 && !moved) { moved = true; try { handle.setPointerCapture(handle._qPid); } catch (err) {} }
+        const t = performance.now(); v = (e.clientY - last) / Math.max(1, t - lastT); last = e.clientY; lastT = t;
+        if (moved) onMove(dy);
+      });
+      const up = () => { if (y0 === null) return; const dy = last - y0; y0 = null; if (moved) { handle._qDragged = true; setTimeout(() => { handle._qDragged = false; }, 0); onEnd(dy, v); } };
+      handle.addEventListener('pointerup', up); handle.addEventListener('pointercancel', up);
+      handle.addEventListener('click', (e) => { if (handle._qDragged) { e.stopPropagation(); e.preventDefault(); } }, true);
+    };
+    document.querySelectorAll('[data-q-drawer]').forEach((sheet) => {
+      const handle = sheet.querySelector('[data-q-handle]');
+      if (!handle || handle._qBound) return; handle._qBound = true;
+      const fab = document.querySelector('[data-q-fab]');
+      const CLOSED = 414;
+      drag(handle, (dy) => {
+        const open = sheet.getAttribute('data-q-drawer') === 'true';
+        const y = Math.max(-12, Math.min(CLOSED + 40, (open ? 0 : CLOSED) + dy));
+        sheet.style.transition = 'none'; sheet.style.transform = `translateY(${y}px)`;
+        if (fab) { fab.style.transition = 'none'; fab.style.bottom = `${302 - (CLOSED - Math.max(0, y))}px`; fab.style.opacity = String(Math.max(0, Math.min(1, y / 120))); }
+      }, (dy, v) => {
+        const open = sheet.getAttribute('data-q-drawer') === 'true';
+        const y = (open ? 0 : CLOSED) + dy;
+        const next = Math.abs(v) > 0.5 ? v < 0 : y < CLOSED / 2;
+        sheet.style.transition = ease; sheet.style.transform = `translateY(${next ? 0 : CLOSED}px)`;
+        if (fab) { fab.style.transition = 'bottom .35s cubic-bezier(.23,1,.32,1), opacity .2s'; fab.style.bottom = `${next ? -80 : 302}px`; fab.style.opacity = '1'; }
+        if (next !== open) this.setState({ sheetOpen: next });
+      });
+    });
+    document.querySelectorAll('[data-q-sheet]').forEach((sheet) => {
+      if (sheet._qBound) return; sheet._qBound = true;
+      drag(sheet, (dy) => { sheet.style.animation = 'none'; sheet.style.transition = 'none'; sheet.style.transform = `translateY(${Math.max(0, dy)}px)`; }, (dy, v) => {
+        if (dy > 110 || v > 0.6) {
+          sheet.style.transition = ease; sheet.style.transform = 'translateY(100%)';
+          const bd = sheet.parentElement.querySelector('[data-q-backdrop]'); setTimeout(() => bd && bd.click(), 220);
+        } else { sheet.style.transition = ease; sheet.style.transform = 'translateY(0)'; }
+      });
+    });
+  }
   later(ms, fn) { if (!this._t) this._t = []; this._t.push(setTimeout(fn, ms)); }
   // The camera step plays your recording, then moves on by itself.
   arm() {
@@ -495,12 +573,13 @@ class Component extends DCLogic {
       camera: { screen: 'camera', story: 'bins' }, review: { screen: 'review', story: 'bins' }, note: { screen: 'note', story: 'bins' }, sent: { screen: 'sent', story: 'bins', sent: true },
       'see-bench': { screen: 'see', story: 'bench' }, issue: { screen: 'issue', story: 'bench', cur: 'bench' },
       'issue-in': { screen: 'issue', story: 'bench', cur: 'bench', voiced: { bench: true } },
-      follow: { screen: 'follow', story: 'bins', sent: true }, you: { screen: 'you', story: 'bins', sent: true },
+      follow: { screen: 'follow', story: 'bins', sent: true }, you: { screen: 'you', story: 'bins', sent: true }, 'you-delete': { screen: 'you', story: 'bins', sent: true, deleting: 'bins' },
     };
     const st0 = starts[start] || starts['see-bins'];
     const screen = s.screen || st0.screen;
     const story = s.story || st0.story;
     const choosing = s.choosing ?? !!st0.choosing;
+    const deletingId = s.deleting !== undefined ? s.deleting : (st0.deleting || null);
     const sent = s.sent ?? !!st0.sent;
     const voiced = s.voiced || st0.voiced || {};
     const filter = s.filter || 'all';
@@ -538,7 +617,7 @@ class Component extends DCLogic {
       { id: 'aigua', emoji: '💧', title: 'Water leak on the pavement', addr: 'Carrer de Mallorca, 330', base: 3, x: 236, y: 466, rec: 13, photo: './photos/aigua.jpg',
         summary: 'Water is coming out of a manhole cover on the pavement.', reports: '3 reports' },
     ];
-    if (sent) PINS.push({ id: 'bins', emoji: '🗑️', title: 'Bins full every evening', addr: 'Carrer de Provença, 290', base: 1, x: 60, y: 452, rec: -1, photo: './photos/bins.jpg', summary: 'The bins on this corner are full again. Bags end up on the pavement every evening.', reports: 'Your report' });
+    if (sent && !(s.deleted || {}).bins) PINS.push({ id: 'bins', emoji: '🗑️', title: 'Bins full every evening', addr: 'Carrer de Provença, 290', base: 1, x: 60, y: 452, rec: -1, photo: './photos/bins.jpg', summary: 'The bins on this corner are full again. Bags end up on the pavement every evening.', reports: 'Your report' });
 
     const open = (p) => () => { if (this._moved) { this._moved = false; return; } this.clear(); set({ screen: 'issue', cur: p.id, sheetOpen: false, sumOpen: false }); };
     const withN = (p) => {
@@ -584,10 +663,17 @@ class Component extends DCLogic {
     ];
     const worksOn = s.worksOn ?? !!st0.worksOn;
     const workId = s.work || null;
+    const deleted = s.deleted || {};
+    const MINE_ALL = [
+      ...(sent ? [{ id: 'bins', title: 'Bins full every evening', photo: './photos/bins.jpg', status: 'Sent to the city today' }] : []),
+      { id: 'fanal', title: 'Street light out for two weeks', photo: './photos/fanal.jpg', status: 'The city replied: scheduled for 6 Dec' },
+    ];
+    const MINE = MINE_ALL.filter((m) => !deleted[m.id]);
     const tabId = { map: 'map', follow: 'follow', you: 'you' }[screen] || '';
-    const followIds = ['bench', 'pas', 'fanal'].concat(sent ? ['bins'] : []);
+    const followIds = ['bench', 'pas', 'fanal'].concat(sent && !(s.deleted || {}).bins ? ['bins'] : []);
 
     this._vals = { screen, story };
+    setTimeout(() => this.bindDrags(), 0);
     if (screen === 'map') setTimeout(() => this.bindMap(), 0);
     const camFlow = screen === 'camera' && s.screen === 'camera';
     if (camFlow) setTimeout(() => this.arm(), 0); else if (this._armed) this._armed = null;
@@ -641,16 +727,19 @@ class Component extends DCLogic {
       sumOpenStr: s.sumOpen ? 'true' : 'false', sumRot: s.sumOpen ? 180 : 0, sumClamp: s.sumOpen ? 12 : 1,
       toggleSum: () => set({ sumOpen: !s.sumOpen }),
       followed: followIds.map((id) => all.find((p) => p.id === id)).filter(Boolean),
-      mine: [
-        ...(sent ? [{ title: 'Bins full every evening', photo: './photos/bins.jpg', status: 'Sent to the city today' }] : []),
-        { title: 'Street light out for two weeks', photo: './photos/fanal.jpg', status: 'The city replied: scheduled for 6 Dec' },
-      ],
+      mine: MINE.map((m) => ({ ...m, askDelete: () => set({ deleting: m.id }) })),
+      noMine: MINE.length === 0,
+      deleting: !!deletingId, delItem: MINE_ALL.find((m) => m.id === deletingId) || MINE_ALL[0] || {},
+      cancelDelete: () => set({ deleting: null }),
+      confirmDelete: () => { const id = deletingId; set({ deleting: null, deleted: { ...deleted, [id]: true }, undoId: id }); clearTimeout(this._undoT); this._undoT = setTimeout(() => this.setState({ undoId: null }), 5000); },
+      undoShow: !!s.undoId && screen === 'you',
+      undoDelete: () => { clearTimeout(this._undoT); set({ deleted: { ...deleted, [s.undoId]: false }, undoId: null }); },
       settings: [
         { label: 'Language', value: 'English' },
         { label: 'Notifications', value: 'When the city replies, and when something you back reaches a step' },
         { label: 'Your name on petitions', value: 'Only the district sees it, once a petition reaches 25' },
       ],
-      showTabs: ['map', 'follow', 'you'].includes(screen) && !choosing && !workId,
+      showTabs: ['map', 'follow', 'you'].includes(screen) && !choosing && !workId && !deletingId,
       tabFade: screen === 'map' ? 'none' : 'block',
       tabs: [['map', 'Map'], ['follow', 'Following'], ['you', 'You']].map(([id, label]) => ({
         label, isMap: id === 'map', isFollow: id === 'follow', isYou: id === 'you',
