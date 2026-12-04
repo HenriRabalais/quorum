@@ -6,10 +6,13 @@ data model are in the team hub artifact.
 
 Live app: https://quorum-chi-black.vercel.app (every push to `main` updates it within a minute).
 
+Repo: https://github.com/HenriRabalais/quorum
+
 ## Run it
 
-1. `npm install`
-2. `npm run dev`, then open the address it prints.
+1. `git clone https://github.com/HenriRabalais/quorum.git`, then `cd quorum`
+2. `npm install`
+3. `npm run dev`, then open the address it prints.
 
 `.env` holds the Supabase URL and public key. That key is meant to ship inside the app, and the
 database rules decide what it can do.
