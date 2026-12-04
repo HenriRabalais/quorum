@@ -66,27 +66,8 @@ button:focus-visible{outline:3px solid #2563EB;outline-offset:2px}
 <!-- ================= MAP ================= -->
 <sc-if value="{{ isMap }}" hint-placeholder-val="{{ true }}">
 <div style="position: absolute; inset: 0">
-  <svg width="390" height="844" viewBox="0 0 390 844" style="position: absolute; inset: 0" aria-hidden="true">
-    <defs>
-      <pattern id="qBlocks" width="60" height="60" patternUnits="userSpaceOnUse" patternTransform="rotate(44 195 420) translate(7 3)">
-        <polygon points="13,5 47,5 55,13 55,47 47,55 13,55 5,47 5,13" fill="#E9ECF0"></polygon>
-      </pattern>
-    </defs>
-    <rect width="390" height="844" fill="#FFFFFF"></rect>
-    <rect width="390" height="844" fill="url(#qBlocks)"></rect>
-    <g transform="rotate(44 195 420) translate(7 3)">
-      <polygon transform="translate(300 300)" points="13,5 47,5 55,13 55,47 47,55 13,55 5,47 5,13" fill="#DDEFE2"></polygon>
-      <polygon transform="translate(300 360)" points="13,5 47,5 55,13 55,47 47,55 13,55 5,47 5,13" fill="#DDEFE2"></polygon>
-      <polygon transform="translate(60 180)" points="13,5 47,5 55,13 55,47 47,55 13,55 5,47 5,13" fill="#DDEFE2"></polygon>
-      <line x1="-600" y1="480" x2="1200" y2="480" stroke="#FFFFFF" stroke-width="16"></line>
-      <line x1="180" y1="-600" x2="180" y2="1400" stroke="#FFFFFF" stroke-width="12"></line>
-      <line x1="-600" y1="240" x2="1200" y2="240" stroke="#FFFFFF" stroke-width="12"></line>
-    </g>
-    <line x1="-20" y1="330" x2="410" y2="200" stroke="#FFFFFF" stroke-width="20"></line>
-    <text x="34" y="306" transform="rotate(-16.8 34 306)" font-family="Inter, sans-serif" font-size="11" font-weight="500" fill="#8A919B">Avinguda Diagonal</text>
-    <text x="300" y="392" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="500" fill="#5F6673">Dreta de</text>
-    <text x="300" y="407" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="500" fill="#5F6673">l'Eixample</text>
-  </svg>
+  <div role="img" aria-label="Map of Dreta de l'Eixample" style="position: absolute; inset: 0; background: #F2F4F7 url(./photos/map-eixample.jpg) center / cover no-repeat"></div>
+  <span style="position: absolute; left: 12px; bottom: {{attrB}}px; font-size: 10px; line-height: 1; color: #5F6673; background: rgba(255,255,255,.85); padding: 3px 6px; border-radius: 6px; transition: bottom .35s cubic-bezier(.2,.8,.2,1)">© OpenStreetMap contributors</span>
 
   <!-- location -->
   <div aria-hidden="true" style="position: absolute; left: 186px; top: 452px; width: 20px; height: 20px">
@@ -567,92 +548,60 @@ button:focus-visible{outline:3px solid #2563EB;outline-offset:2px}
 
 <!-- ================= CANVIA ================= -->
 <sc-if value="{{ isChange }}">
-<div class="vv-scroll" style="position: absolute; inset: 0; overflow-y: auto; background: #FFFFFF; padding: 54px 16px 120px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px">
-  <div style="display: flex; flex-direction: column; gap: 4px; padding: 0 4px">
-    <h1 style="margin: 0; font-weight: 700; font-size: 36px; line-height: 1">Change</h1>
-    <p style="margin: 0; font-size: 15px; color: #5F6673">Spring 2027 cycle · Dreta de l'Eixample</p>
-  </div>
-  <span style="align-self: flex-start; height: 34px; padding: 0 14px; border-radius: 17px; background: #F4F6F8; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 8px">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0F1114" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2 2M9 2h6"></path></svg>
-    Vote until 31 May · 178 days left
-  </span>
-  <div style="background: #F1ECFF; border: 1px solid #F1ECFF; border-radius: 24px; padding: 16px; display: flex; gap: 14px; align-items: center">
-    <span style="position: relative; width: 64px; height: 64px; flex: none">
-      <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
-        <circle cx="32" cy="32" r="27" fill="none" stroke="#FFFFFF" stroke-width="6"></circle>
-        <circle cx="32" cy="32" r="27" fill="none" stroke="#6D3FE0" stroke-width="6" stroke-linecap="round" stroke-dasharray="{{ ringDash2 }}" transform="rotate(-90 32 32)"></circle>
-      </svg>
-      <span style="position: absolute; inset: 0; display: grid; place-items: center; font-weight: 700; font-size: 22px">{{ left }}</span>
-    </span>
-    <span style="display: flex; flex-direction: column; gap: 3px">
-      <span style="font-weight: 700; font-size: 16px">{{ left }} of 10 votes left</span>
-      <span style="font-size: 13px; line-height: 1.4; color: #5F6673">For proposals in your district. Plus 3 more for the whole city.</span>
-    </span>
-  </div>
-  <p style="margin: 0; padding: 0 4px; font-size: 14px; line-height: 1.5; color: #5F6673">Split them however you like. Each district has its own winners, so no neighbourhood takes it all.</p>
-
-  <sc-for list="{{ proposals }}" as="pr" hint-placeholder-count="3">
-    <div style="background: #F4F6F8; border-radius: 24px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
-      <div style="display: flex; gap: 12px; align-items: flex-start">
-        <span aria-hidden="true" style="width: 52px; height: 52px; flex: none; box-sizing: border-box; border-radius: 26px; background: #FFFFFF; border: 2.5px solid #6D3FE0; display: grid; place-items: center; font-size: 26px">{{ pr.emoji }}</span>
-        <span style="flex: 1; display: flex; flex-direction: column; gap: 3px">
-          <span style="font-weight: 700; font-size: 16px; line-height: 1.25">{{ pr.title }}</span>
-          <span style="font-size: 13px; color: #5F6673">{{ pr.total }} votes · cost {{ pr.cost }}</span>
-        </span>
-      </div>
-      <span style="align-self: flex-start; font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 8px; background: #E5F5EC; color: #0B7A53">Checked: the city can do it · feasible</span>
-      <div style="display: flex; align-items: center; justify-content: space-between">
-        <span style="font-size: 14px; color: #5F6673">Your votes</span>
-        <span style="display: flex; align-items: center; gap: 8px">
-          <button onClick="{{ pr.dec }}" aria-label="Remove a vote" aria-disabled="{{ pr.decDis }}" style="width: 44px; height: 44px; border: 0; border-radius: 22px; background: #FFFFFF; opacity: {{pr.decOp}}; display: grid; place-items: center">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F1114" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg>
-          </button>
-          <span aria-live="polite" style="min-width: 28px; text-align: center; font-weight: 700; font-size: 22px">{{ pr.mine }}</span>
-          <button onClick="{{ pr.inc }}" aria-label="Add a vote" aria-disabled="{{ pr.incDis }}" style="width: 44px; height: 44px; border: 0; border-radius: 22px; background: #6D3FE0; opacity: {{pr.incOp}}; display: grid; place-items: center">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
-          </button>
-        </span>
-      </div>
-    </div>
-  </sc-for>
-
-  <div style="background: #FFFFFF; border: 1.5px dashed #C4CAD2; border-radius: 24px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
-    <div style="display: flex; gap: 12px; align-items: flex-start">
-      <span aria-hidden="true" style="width: 52px; height: 52px; flex: none; border-radius: 26px; background: #F4F6F8; display: grid; place-items: center; font-size: 26px">🏥</span>
-      <span style="flex: 1; display: flex; flex-direction: column; gap: 3px">
-        <span style="font-weight: 700; font-size: 16px; line-height: 1.25">Open the health centre on Saturdays too</span>
-        <span style="font-size: 13px; color: #5F6673">96 neighbours ask for this</span>
-      </span>
-    </div>
-    <div style="background: #E9F1FE; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px">
-      <span style="font-weight: 700; font-size: 15px">The city can't decide this</span>
-      <span style="font-size: 14px; line-height: 1.45; color: #0F1114">The Generalitat de Catalunya (Department of Health) decides. It can't go to a vote, but we'll show you how to send them the proposal.</span>
-    </div>
-    <button style="align-self: flex-start; min-height: 44px; border: 0; background: transparent; padding: 0; color: #2563EB; font-weight: 700; font-size: 15px">How to send it</button>
+<div class="vv-scroll" style="position: absolute; inset: 0; overflow-y: auto; background: #FFFFFF; padding: 54px 0 124px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+  <div style="padding: 0 20px; display: flex; flex-direction: column; gap: 6px">
+    <h1 style="margin: 0; font-weight: 700; font-size: 32px; line-height: 1.1; text-wrap: balance">{{ hoodName }}</h1>
+    <p style="margin: 0; font-size: 15px; line-height: 1.4; color: #5F6673; text-wrap: pretty">What neighbours here want changed, most backed first. Voting closes on 31 May.</p>
   </div>
 
-  <div style="background: #F4F6F8; border-radius: 24px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
-    <div style="display: flex; justify-content: space-between; align-items: baseline">
-      <span style="font-weight: 700; font-size: 16px">District results</span>
-      <span style="font-size: 12px; font-weight: 700; color: #0B7A53; display: flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 4px; background: #0B7A53"></span>Live</span>
-    </div>
-    <sc-for list="{{ results }}" as="r" hint-placeholder-count="5">
-      <div style="display: flex; flex-direction: column; gap: 5px">
-        <div style="display: flex; justify-content: space-between; gap: 8px; font-size: 14px">
-          <span style="font-weight: 600">{{ r.rank }}. {{ r.short }}<sc-if value="{{ r.hasMine }}"><span style="margin-left: 6px; font-size: 12px; font-weight: 700; color: #6D3FE0">{{ r.mineLabel }}</span></sc-if></span>
-          <span style="color: #5F6673">{{ r.total }}</span>
-        </div>
-        <span style="height: 8px; border-radius: 4px; background: #E6E9ED; overflow: hidden; display: block">
-          <span style="display: block; height: 8px; width: {{r.w}}%; border-radius: 4px; background: {{r.bar}}; transition: width .3s"></span>
-        </span>
-      </div>
+  <div class="vv-scroll" role="radiogroup" aria-label="Neighbourhood" style="display: flex; gap: 8px; overflow-x: auto; padding: 0 20px; flex: none">
+    <sc-for list="{{ hoods }}" as="h" hint-placeholder-count="3">
+      <button onClick="{{ h.pick }}" role="radio" aria-checked="{{ h.on }}" style="flex: none; height: 36px; padding: 0 14px; border-radius: 18px; border: 0; background: {{h.bg}}; color: {{h.fg}}; font-size: 14px; font-weight: 500; white-space: nowrap">{{ h.label }}</button>
     </sc-for>
-    <span style="font-size: 12px; color: #5F6673">The top 3 in each district win the cycle.</span>
   </div>
 
-  <button onClick="{{ toReport }}" style="height: 54px; border: 1.5px solid #E6E9ED; border-radius: 27px; background: transparent; font-weight: 700; font-size: 16px; display: flex; align-items: center; justify-content: center; gap: 8px">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F1114" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
-    Propose a change
+  <div style="margin: 0 20px; display: flex; align-items: center; gap: 12px">
+    <span style="position: relative; width: 36px; height: 36px; flex: none">
+      <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+        <circle cx="18" cy="18" r="15" fill="none" stroke="#ECEFF3" stroke-width="4"></circle>
+        <circle cx="18" cy="18" r="15" fill="none" stroke="#6D3FE0" stroke-width="4" stroke-linecap="round" stroke-dasharray="{{ ringDash3 }}" transform="rotate(-90 18 18)"></circle>
+      </svg>
+      <span style="position: absolute; inset: 0; display: grid; place-items: center; font-weight: 600; font-size: 13px">{{ left }}</span>
+    </span>
+    <span style="font-size: 14px; line-height: 1.4; color: #5F6673; text-wrap: pretty"><strong style="color: #0F1114; font-weight: 600">{{ left }} of 10 votes left.</strong> Split them however you like.</span>
+  </div>
+
+  <ol style="list-style: none; margin: 0; padding: 0 20px; display: flex; flex-direction: column; gap: 24px">
+    <sc-for list="{{ ranked }}" as="r" hint-placeholder-count="5">
+      <li style="display: flex; gap: 14px; align-items: flex-start">
+        <span style="width: 16px; flex: none; padding-top: 2px; font-size: 13px; font-weight: 600; color: #5F6673; font-variant-numeric: tabular-nums">{{ r.rank }}</span>
+        <span aria-hidden="true" style="width: 64px; height: 64px; flex: none; border-radius: 14px; background: #ECEFF3 url({{ r.photo }}) center / cover no-repeat; display: block"></span>
+        <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+          <span style="font-weight: 600; font-size: 15px; line-height: 1.3; text-wrap: balance">{{ r.title }}</span>
+          <span style="font-size: 13px; line-height: 1.4; color: #5F6673">{{ r.meta }}</span>
+          <span style="height: 4px; border-radius: 2px; background: #ECEFF3; display: block; margin-top: 8px"><span style="display: block; height: 4px; width: {{r.pct}}%; border-radius: 2px; background: {{r.stepC}}"></span></span>
+          <span style="font-size: 12px; line-height: 1.4; color: #5F6673; margin-top: 2px">{{ r.progress }}</span>
+          <sc-if value="{{ r.votable }}">
+            <span style="display: flex; align-items: center; justify-content: space-between; margin-top: 8px">
+              <span style="font-size: 13px; color: #0F1114">{{ r.mineLabel }}</span>
+              <span style="display: flex; align-items: center; gap: 4px">
+                <button onClick="{{ r.dec }}" aria-label="Take a vote back from {{ r.title }}" aria-disabled="{{ r.decDis }}" style="width: 36px; height: 36px; border: 0; border-radius: 18px; background: #F2F4F7; opacity: {{r.decOp}}; display: grid; place-items: center">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F1114" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg>
+                </button>
+                <button onClick="{{ r.inc }}" aria-label="Give a vote to {{ r.title }}" aria-disabled="{{ r.incDis }}" style="width: 36px; height: 36px; border: 0; border-radius: 18px; background: #6D3FE0; opacity: {{r.incOp}}; display: grid; place-items: center">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+                </button>
+              </span>
+            </span>
+          </sc-if>
+        </span>
+      </li>
+    </sc-for>
+  </ol>
+
+  <button onClick="{{ toReport }}" class="vv-press" style="margin: 4px 20px 0; height: 52px; flex: none; border: 0; border-radius: 26px; background: #F2F4F7; color: #0F1114; font-weight: 600; font-size: 15px; white-space: nowrap; display: flex; align-items: center; justify-content: center; gap: 8px">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0F1114" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+    Propose a change here
   </button>
 </div>
 </sc-if>
@@ -785,6 +734,7 @@ button:focus-visible{outline:3px solid #2563EB;outline-offset:2px}
 
 <!-- ================= TAB BAR ================= -->
 <sc-if value="{{ showTabs }}" hint-placeholder-val="{{ true }}">
+  <div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 128px; background: linear-gradient(180deg, rgba(255,255,255,0), #FFFFFF 50%); pointer-events: none; z-index: 19; display: {{tabFade}}"></div>
   <nav aria-label="Sections" style="position: absolute; left: 20px; right: 20px; bottom: 22px; height: 68px; box-sizing: border-box; border-radius: 34px; background: #FFFFFF; display: flex; padding: 5px; gap: 4px; z-index: 20; box-shadow: 0 2px 12px rgba(15,17,20,.10)">
     <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3">
       <button onClick="{{ t.pick }}" aria-current="{{ t.cur }}" style="flex: 1; border: 0; border-radius: 29px; background: {{t.bg}}; color: {{t.fg}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12px; font-weight: 500">
@@ -820,7 +770,7 @@ class Component extends DCLogic {
     const submitted = s.submitted ?? (start === 'fixed');
     const fixedSeen = s.fixedSeen ?? (start === 'fixed');
     const cr = s.cr || { pas: 2, arbres: 1, ombra: 0 };
-    const used = cr.pas + cr.arbres + cr.ombra;
+    const used = Object.values(cr).reduce((a, b) => a + b, 0);
     const left = 10 - used;
     const set = (o) => this.setState(o);
     const go = (to) => () => { this.clear(); set({ screen: to, sheetOpen: false, digest: false }); };
@@ -881,6 +831,49 @@ class Component extends DCLogic {
       };
     });
     const card = (p) => ({ ...p, ...prog(p), open: openPin(p) });
+    const HOODS = {
+      dreta: { name: "Dreta de l'Eixample", items: [
+        { id: 'pas', title: 'Raised crossing outside the school', addr: 'Carrer de Girona', base: 412, track: 'change', photo: './photos/pas.jpg' },
+        { id: 'arbres', title: 'More trees on Carrer de Provença', addr: 'Carrer de Provença', base: 288, track: 'change', photo: './photos/arbres.jpg' },
+        { id: 'ombra', title: 'Shade for the playground in the gardens', addr: 'Jardins de la Indústria', base: 156, track: 'change', photo: './photos/banc.jpg' },
+        { id: 'sot', title: 'Deep pothole in the road', addr: 'Carrer de Provença, 312', base: joined ? 13 : 12, track: 'fix', photo: './photos/sot.jpg' },
+        { id: 'fanal', title: 'Street light out for two weeks', addr: 'Carrer de Girona, 86', base: 7, track: 'fix', photo: './photos/fanal.jpg' },
+      ] },
+      gracia: { name: 'Gràcia', items: [
+        { id: 'g-sol', title: 'Shade sails over Plaça del Sol', addr: 'Plaça del Sol', base: 371, track: 'change', photo: './photos/arbres.jpg' },
+        { id: 'g-verdi', title: 'Calmer traffic on Carrer de Verdi', addr: 'Carrer de Verdi', base: 233, track: 'change', photo: './photos/pas.jpg' },
+        { id: 'g-virreina', title: 'More benches on Plaça de la Virreina', addr: 'Plaça de la Virreina', base: 98, track: 'change', photo: './photos/banc.jpg' },
+        { id: 'g-travessera', title: 'Broken paving on Travessera de Gràcia', addr: 'Travessera de Gràcia, 180', base: 19, track: 'fix', photo: './photos/vorera.jpg' },
+      ] },
+      antoni: { name: 'Sant Antoni', items: [
+        { id: 's-font', title: 'A drinking fountain by the market', addr: 'Mercat de Sant Antoni', base: 205, track: 'change', photo: './photos/aigua.jpg' },
+        { id: 's-cont', title: 'Bins overflowing every weekend', addr: 'Carrer del Comte Borrell, 52', base: 31, track: 'fix', photo: './photos/cont.jpg' },
+        { id: 's-fanal', title: 'Dark corner on Carrer de Viladomat', addr: 'Carrer de Viladomat, 40', base: 14, track: 'fix', photo: './photos/fanal.jpg' },
+      ] },
+    };
+    const hoodId = s.hood || 'dreta';
+    const hood = HOODS[hoodId];
+    const ranked = hood.items.map((it) => {
+      const mine = it.track === 'change' ? (cr[it.id] || 0) : 0;
+      const n = it.base + mine;
+      const g = prog({ n, track: it.track, st: 0 });
+      return {
+        ...it, ...g, n, mine,
+        votable: it.track === 'change',
+        meta: it.addr,
+        mineLabel: mine ? `You gave it ${mine} ${mine === 1 ? 'vote' : 'votes'}` : 'Your votes',
+        inc: () => { if (left > 0) set({ cr: { ...cr, [it.id]: mine + 1 } }); },
+        dec: () => { if (mine > 0) set({ cr: { ...cr, [it.id]: mine - 1 } }); },
+        incOp: left > 0 ? '1' : '0.35', decOp: mine > 0 ? '1' : '0.35',
+        incDis: left > 0 ? 'false' : 'true', decDis: mine > 0 ? 'false' : 'true',
+      };
+    }).sort((a, b) => b.n - a.n).map((r, i) => ({ ...r, rank: String(i + 1) }));
+    const hoods = Object.entries(HOODS).map(([id, h]) => ({
+      label: h.name, on: id === hoodId ? 'true' : 'false',
+      bg: id === hoodId ? '#0F1114' : '#F2F4F7', fg: id === hoodId ? '#FFFFFF' : '#0F1114',
+      pick: () => set({ hood: id }),
+    }));
+
     const sort = s.sort || 'popular';
     const list = shown.slice().sort((a, b) => (sort === 'recent' ? a.rec - b.rec : b.n - a.n)).map(card);
     const top = card(PINS.filter((p) => p.track === 'change').sort((a, b) => b.n - a.n)[0]);
@@ -942,6 +935,7 @@ class Component extends DCLogic {
       isMap: screen === 'map', isIssue: screen === 'issue', isReport: screen === 'report', isFixed: screen === 'fixed',
       isChange: screen === 'change', isFet: screen === 'fet', isJo: screen === 'jo', isFollow: screen === 'follow',
       showTabs: ['map', 'follow', 'jo', 'change', 'fet'].includes(screen),
+      tabFade: screen === 'map' ? 'none' : 'block',
       tabs: [['map', 'Map'], ['follow', 'Following'], ['jo', 'You']].map(([id, label]) => ({
         label, isMap: id === 'map', isFollow: id === 'follow', isJo: id === 'jo',
         cur: id === tabId ? 'page' : 'false',
@@ -964,6 +958,7 @@ class Component extends DCLogic {
       sheetOpen, sheetClosed: !sheetOpen, sheetOpenStr: sheetOpen ? 'true' : 'false',
       sheetY: sheetOpen ? 0 : 414,
       fabB: sheetOpen ? -80 : 302,
+      attrB: sheetOpen ? -40 : 296,
       sheetSub: sheetOpen ? `${list.length} issues nearby` : 'The change most neighbours want',
       sheetAria: sheetOpen ? 'Dreta de l\'Eixample. Close the list' : 'Dreta de l\'Eixample. Show every issue nearby',
       sorts: [['popular', 'Most popular'], ['recent', 'Most recent']].map(([id, label]) => ({
@@ -1037,7 +1032,8 @@ class Component extends DCLogic {
       okNone: !s.ok, okYes: s.ok === 'si', okNo: s.ok === 'no',
       answerYes: () => set({ ok: 'si' }), answerNo: () => set({ ok: 'no' }),
 
-      proposals, results,
+      proposals, results, ranked, hoods, hoodName: hood.name,
+      ringDash3: `${(2 * Math.PI * 15 * left / 10).toFixed(1)} ${(2 * Math.PI * 15).toFixed(1)}`,
       fixedSeen, submitted,
       mySotLabel: fixedSeen ? 'Fixed' : 'Received',
       mySotColor: fixedSeen ? '#0B7A53' : '#5F6673',
