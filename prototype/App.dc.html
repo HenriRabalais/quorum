@@ -57,6 +57,11 @@ button:focus-visible,textarea:focus-visible{outline:3px solid #2563EB;outline-of
       <span style="position: absolute; inset: 0; border-radius: 50%; background: #2563EB; opacity: .18; transform: scale(1.8)"></span>
       <span style="position: absolute; inset: 2px; border-radius: 50%; background: #2563EB; border: 3px solid #FFFFFF; box-shadow: 0 2px 6px rgba(15,17,20,.16)"></span>
     </div>
+    <sc-for list="{{ works }}" as="w" hint-placeholder-count="2">
+      <button onClick="{{ w.open }}" aria-label="City work under way: {{ w.title }}" class="q-press" data-q-at="{{w.mx}},{{w.my}},18" style="position: absolute; left: 0; top: 0; transform: {{w.t}}; width: 36px; height: 36px; border: 3px solid #FFFFFF; border-radius: 10px; padding: 0; background: #F08A24; box-shadow: 0 2px 6px rgba(15,17,20,.16); display: grid; place-items: center">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18h18"></path><path d="M5 18v-3a7 7 0 0 1 14 0v3"></path><path d="M12 8V5"></path></svg>
+      </button>
+    </sc-for>
     <sc-for list="{{ pins }}" as="p" hint-placeholder-count="9">
       <button onClick="{{ p.open }}" aria-label="{{ p.aria }}" class="q-press" data-q-at="{{p.mx}},{{p.my}},32" style="position: absolute; left: 0; top: 0; transform: {{p.t}}; width: 64px; height: 64px; border: 0; padding: 0; background: transparent">
         <sc-if value="{{ p.hint }}"><span aria-hidden="true" style="position: absolute; inset: 0; border-radius: 50%; background: {{p.stepC}}; animation: qPulse 1.8s ease-out infinite"></span></sc-if>
@@ -81,6 +86,7 @@ button:focus-visible,textarea:focus-visible{outline:3px solid #2563EB;outline-of
       <sc-for list="{{ filters }}" as="f" hint-placeholder-count="3">
         <button onClick="{{ f.pick }}" aria-pressed="{{ f.on }}" style="height: 36px; padding: 0 14px; border-radius: 18px; border: 0; background: {{f.bg}}; color: {{f.fg}}; box-shadow: 0 2px 8px rgba(15,17,20,.08); font-size: 15px; font-weight: 400">{{ f.label }}</button>
       </sc-for>
+      <button onClick="{{ toggleWorks }}" aria-pressed="{{ worksOnStr }}" style="height: 36px; padding: 0 14px; border-radius: 18px; border: 0; background: {{worksBg}}; color: {{worksFg}}; box-shadow: 0 2px 8px rgba(15,17,20,.08); font-size: 15px; font-weight: 400; white-space: nowrap">In progress</button>
     </div>
   </div>
 
@@ -128,6 +134,25 @@ button:focus-visible,textarea:focus-visible{outline:3px solid #2563EB;outline-of
       <div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 132px; background: linear-gradient(180deg, rgba(255,255,255,0), #FFFFFF 45%); pointer-events: none"></div>
     </sc-if>
   </div>
+
+  <sc-if value="{{ workOpen }}">
+    <div style="position: absolute; inset: 0; z-index: 30">
+      <button onClick="{{ closeWork }}" aria-label="Close" class="q-fade" style="position: absolute; inset: 0; border: 0; background: rgba(15,17,20,.32)"></button>
+      <div role="dialog" aria-label="{{ work.title }}" class="q-sheet" style="position: absolute; left: 0; right: 0; bottom: 0; background: #FFFFFF; border-radius: 28px 28px 0 0; padding: 10px 20px 34px; display: flex; flex-direction: column; gap: 16px">
+        <span aria-hidden="true" style="align-self: center; width: 36px; height: 5px; border-radius: 3px; background: #D5DAE0"></span>
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 13px; color: #5F6673">The city is working on this</span>
+          <h2 style="margin: 0; font-weight: 600; font-size: 20px; line-height: 1.25; text-wrap: balance">{{ work.title }}</h2>
+          <p style="margin: 0; font-size: 15px; line-height: 1.4; color: #5F6673">{{ work.addr }}</p>
+        </div>
+        <div style="background: #F6F7F9; border-radius: 20px; padding: 4px 16px">
+          <div style="display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; font-size: 15px"><span style="color: #5F6673">Started</span><span>{{ work.start }}</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; font-size: 15px"><span style="color: #5F6673">Due to finish</span><span>{{ work.end }}</span></div>
+        </div>
+        <p style="margin: 0; font-size: 13px; line-height: 1.45; color: #5F6673; text-wrap: pretty">From Barcelona City Council's public works open data. No need to report this.</p>
+      </div>
+    </div>
+  </sc-if>
 
   <!-- 3. fix or change? -->
   <sc-if value="{{ choosing }}">
@@ -359,7 +384,7 @@ button:focus-visible,textarea:focus-visible{outline:3px solid #2563EB;outline-of
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"startScreen":{"editor":"enum","default":"see-bins","options":["see-bins","map","choose","camera","note","sent","see-bench","issue","issue-in","follow","you"]},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"startScreen":{"editor":"enum","default":"see-bins","options":["see-bins","map","map-works","choose","camera","note","sent","see-bench","issue","issue-in","follow","you"]},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
   componentWillUnmount() { this.clear(); }
   clear() { (this._t || []).forEach((t) => clearTimeout(t)); this._t = []; this._armed = null; }
@@ -439,7 +464,7 @@ class Component extends DCLogic {
     const s = this.state || {};
     const start = this.props.startScreen || 'see-bins';
     const starts = {
-      'see-bins': { screen: 'see', story: 'bins' }, map: { screen: 'map', story: 'bins' }, choose: { screen: 'map', story: 'bins', choosing: true },
+      'see-bins': { screen: 'see', story: 'bins' }, map: { screen: 'map', story: 'bins' }, 'map-works': { screen: 'map', story: 'bins', worksOn: true }, choose: { screen: 'map', story: 'bins', choosing: true },
       camera: { screen: 'camera', story: 'bins' }, note: { screen: 'note', story: 'bins' }, sent: { screen: 'sent', story: 'bins', sent: true },
       'see-bench': { screen: 'see', story: 'bench' }, issue: { screen: 'issue', story: 'bench', cur: 'bench' },
       'issue-in': { screen: 'issue', story: 'bench', cur: 'bench', voiced: { bench: true } },
@@ -471,17 +496,17 @@ class Component extends DCLogic {
     };
 
     const PINS = [
-      { id: 'bench', emoji: '🪑', title: 'A bench by the planters', addr: 'Passeig de Sant Joan, 98', base: 24, x: 252, y: 196, rec: 1, photo: './photos/bench-spot.jpg',
+      { id: 'bench', emoji: '🪑', title: 'A bench by the planters', addr: 'Passeig de Sant Joan, 98', base: 24, x: 290, y: 250, rec: 1, photo: './photos/bench-spot.jpg',
         summary: 'Older neighbours walk this stretch every day and there is nowhere to sit. They want a bench beside the planters, in the shade of the trees.', reports: '24 voices' },
       { id: 'pas', emoji: '🚸', title: 'Raised crossing outside the school', addr: 'Carrer de Girona', base: 412, x: 160, y: 236, rec: 2, photo: './photos/pas.jpg',
         summary: 'Cars take the corner fast at school drop-off. Neighbours want the crossing raised to pavement level so drivers slow down.', reports: '412 voices' },
-      { id: 'arbres', emoji: '🌳', title: 'More trees on Carrer de Provença', addr: 'Carrer de Provença', base: 288, x: 284, y: 318, rec: 5, photo: './photos/arbres.jpg',
+      { id: 'arbres', emoji: '🌳', title: 'More trees on Carrer de Provença', addr: 'Carrer de Provença', base: 288, x: 300, y: 380, rec: 5, photo: './photos/arbres.jpg',
         summary: 'This stretch of Provença has almost no shade in summer. Neighbours want trees planted along both pavements.', reports: '288 voices' },
       { id: 'sot', emoji: '🚧', title: 'Deep pothole in the road', addr: 'Carrer de Provença, 312', base: 12, x: 150, y: 360, rec: 0, photo: './photos/sot.jpg', hero: './photos/sot-hero.jpg',
         summary: 'A pothole of about 40 cm outside number 312. Several neighbours say motorbikes and scooters have fallen in. It gets bigger when it rains.', reports: '13 reports in 4 languages' },
       { id: 'fanal', emoji: '💡', title: 'Street light out for two weeks', addr: 'Carrer de Girona, 86', base: 7, x: 40, y: 200, rec: 16, photo: './photos/fanal.jpg',
         summary: "The street light outside number 86 hasn't come on for two weeks. That stretch is very dark from 6 pm.", reports: '7 reports' },
-      { id: 'vorera', emoji: '🧱', title: 'Raised paving slabs on the pavement', addr: 'Carrer del Bruc, 140', base: 5, x: 30, y: 336, rec: 9, photo: './photos/vorera.jpg',
+      { id: 'vorera', emoji: '🧱', title: 'Raised paving slabs on the pavement', addr: 'Carrer del Bruc, 140', base: 5, x: 44, y: 540, rec: 9, photo: './photos/vorera.jpg',
         summary: "Tree roots have lifted the paving slabs. There's a risk of falls, especially with prams and wheelchairs.", reports: '5 reports' },
       { id: 'aigua', emoji: '💧', title: 'Water leak on the pavement', addr: 'Carrer de Mallorca, 330', base: 3, x: 236, y: 466, rec: 13, photo: './photos/aigua.jpg',
         summary: 'Water is coming out of a manhole cover on the pavement.', reports: '3 reports' },
@@ -525,6 +550,13 @@ class Component extends DCLogic {
       isIn: inNow, notIn: !inNow,
     };
 
+    // Real city works under way here (Open Data BCN, "Obres a l'espai públic", December 2026).
+    const WORKS = [
+      { id: 'shelter', title: 'New bus shelter', addr: 'Carrer de Provença, 324', start: '18 Nov 2024', end: '31 Dec 2026', mx: 284, my: 797 },
+      { id: 'verdaguer', title: 'Step-free access at Verdaguer metro', addr: 'Verdaguer, lines L4 and L5', start: '20 Jan 2025', end: '19 Apr 2027', mx: 452, my: 630 },
+    ];
+    const worksOn = s.worksOn ?? !!st0.worksOn;
+    const workId = s.work || null;
     const tabId = { map: 'map', follow: 'follow', you: 'you' }[screen] || '';
     const followIds = ['bench', 'pas', 'fanal'].concat(sent ? ['bins'] : []);
 
@@ -544,6 +576,10 @@ class Component extends DCLogic {
       camSkip: () => { this.clear(); set(story === 'bench' ? { screen: 'issue', cur: 'bench', voiced: { ...voiced, bench: true } } : { screen: 'note' }); },
       openQuorum: () => { this.clear(); set({ screen: 'map', sheetOpen: false, choosing: false, justOpened: true }); },
       mapOpenCls: s.justOpened && screen === 'map' ? 'q-open' : '',
+      works: worksOn ? WORKS.map((w) => ({ ...w, t: at(w.mx, w.my, 18), open: () => { if (this._moved) { this._moved = false; return; } set({ work: w.id }); } })) : [],
+      worksOnStr: worksOn ? 'true' : 'false', worksBg: worksOn ? '#0F1114' : '#FFFFFF', worksFg: worksOn ? '#FFFFFF' : '#0F1114',
+      toggleWorks: () => set({ worksOn: !worksOn, work: null }),
+      workOpen: !!workId, work: WORKS.find((w) => w.id === workId) || WORKS[0], closeWork: () => set({ work: null }),
       pins, list, top,
       mapT: `translate(${V.tx}px, ${V.ty}px) scale(${V.k})`, dotT: at(586, 884, 10),
       filters: [['all', 'All'], ['fix', 'Fix'], ['change', 'Change']].map(([id, label]) => ({
@@ -581,7 +617,7 @@ class Component extends DCLogic {
         { label: 'Notifications', value: 'When the city replies, and when something you back reaches a step' },
         { label: 'Your name on petitions', value: 'Only the district sees it, once a petition reaches 25' },
       ],
-      showTabs: ['map', 'follow', 'you'].includes(screen) && !choosing,
+      showTabs: ['map', 'follow', 'you'].includes(screen) && !choosing && !workId,
       tabFade: screen === 'map' ? 'none' : 'block',
       tabs: [['map', 'Map'], ['follow', 'Following'], ['you', 'You']].map(([id, label]) => ({
         label, isMap: id === 'map', isFollow: id === 'follow', isYou: id === 'you',
