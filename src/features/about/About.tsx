@@ -1,5 +1,9 @@
-// Owner: Henri. What Quorum is for: the mission page.
+// Owner: Henri. What Quorum is for: the mission page, with a reset for demo rehearsals at the bottom.
+import { useState } from 'react'
+import { resetDemo } from '../../lib/api'
+
 export function About({ onBack }: { onBack: () => void }) {
+  const [reset, setReset] = useState('')
   return (
     <div className="stack">
       <button className="link" onClick={onBack}>← Back</button>
@@ -46,6 +50,18 @@ export function About({ onBack }: { onBack: () => void }) {
           run the city.
         </p>
       </div>
+
+      <button
+        className="link muted small"
+        onClick={() =>
+          resetDemo()
+            .then(() => setReset('The demo corner is back to 24 voices.'))
+            .catch((e) => setReset(`Couldn't reset: ${e.message}`))
+        }
+      >
+        Reset the demo
+      </button>
+      {reset && <span className="muted small">{reset}</span>}
     </div>
   )
 }
