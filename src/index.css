@@ -124,5 +124,5 @@ img { max-width: 100%; border-radius: 10px; }
 .tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 800; max-width: 480px; margin: 0 auto; display: flex; background: #fff; border-top: 1px solid var(--line); padding: 6px 8px 22px; box-sizing: border-box; }
 .tabbar button { flex: 1; border: 0; background: transparent; color: var(--muted); font-weight: 600; font-size: 13px; padding: 10px 0; border-radius: 12px; }
 .tabbar button.on { color: var(--ink); background: var(--soft); }
-.tab-page { padding-bottom: 90px; }
+.tab-page { padding-top: 12px; padding-bottom: 90px; }
 .sheet { padding-bottom: 90px; }
