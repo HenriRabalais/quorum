@@ -4,6 +4,8 @@ Walk the city, pin a photo, voice note or text to the spot you want changed. Whe
 onto the same spot, AI drafts the proposal and sends it to the city. The concept, demo story and
 data model are in the team hub artifact.
 
+Live app: https://quorum-chi-black.vercel.app (every push to `main` updates it within a minute).
+
 ## Run it
 
 1. `npm install`
