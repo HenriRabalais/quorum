@@ -1,24 +1,24 @@
 // Owner: Valky (design), built from the prototype in prototype/App.dc.html. The map home: every spot as a
 // pin whose ring fills towards its next civic step, filters, and the list of what neighbours want most.
-import { useMemo, useState } from 'react'
-import { MapContainer, TileLayer, Marker } from 'react-leaflet'
-import L from 'leaflet'
-import 'leaflet/dist/leaflet.css'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import maplibregl from 'maplibre-gl'
+import 'maplibre-gl/dist/maplibre-gl.css'
+import { QUIET_STYLE } from './mapStyle'
 import type { Spot } from '../../lib/types'
 import { CATEGORY_LABELS } from '../../lib/types'
 import { CATEGORY_EMOJI, CATEGORY_PHOTO, isFix, progress } from '../../lib/steps'
 
-const CENTER: [number, number] = [41.3955, 2.1655] // Eixample, Barcelona
+const CENTER: [number, number] = [2.1655, 41.3955] // Eixample, Barcelona (lng, lat)
 const RING = 2 * Math.PI * 21
 
-function pinIcon(spot: Spot) {
+function pinElement(spot: Spot, onOpen: (id: string) => void) {
   const p = progress(spot)
   const dash = `${((RING * p.pct) / 100).toFixed(1)} ${RING.toFixed(1)}`
-  return L.divIcon({
-    className: 'pin',
-    iconSize: [52, 52],
-    iconAnchor: [26, 26],
-    html: `<div class="pin-body">
+  const el = document.createElement('button')
+  el.className = 'pin'
+  el.type = 'button'
+  el.setAttribute('aria-label', `${spot.title}. ${p.label}`)
+  el.innerHTML = `<div class="pin-body">
       <svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true">
         <circle cx="26" cy="26" r="21" fill="#fff" stroke="#E6E9ED" stroke-width="4"/>
         <circle cx="26" cy="26" r="21" fill="none" stroke="${p.color}" stroke-width="4" stroke-linecap="round"
@@ -26,8 +26,50 @@ function pinIcon(spot: Spot) {
       </svg>
       <span class="pin-emoji">${CATEGORY_EMOJI[spot.category]}</span>
       <span class="pin-badge">${spot.report_count}</span>
-    </div>`,
-  })
+    </div>`
+  el.addEventListener('click', () => onOpen(spot.id))
+  return el
+}
+
+// Google Maps gestures: drag with one finger, pinch or scroll to zoom, double-tap to zoom in. No rotation, no tilt.
+function QuietMap({ spots, onOpen }: { spots: Spot[]; onOpen: (id: string) => void }) {
+  const box = useRef<HTMLDivElement>(null)
+  const map = useRef<maplibregl.Map | null>(null)
+  const open = useRef(onOpen)
+  useEffect(() => { open.current = onOpen }, [onOpen])
+
+  useEffect(() => {
+    if (!box.current) return
+    const m = new maplibregl.Map({
+      container: box.current,
+      style: QUIET_STYLE,
+      center: CENTER,
+      zoom: 15,
+      minZoom: 12,
+      maxZoom: 19,
+      pitch: 0,
+      maxPitch: 0,
+      dragRotate: false,
+      pitchWithRotate: false,
+      touchPitch: false,
+      attributionControl: { compact: true },
+    })
+    m.touchZoomRotate.disableRotation()
+    m.keyboard.disableRotation()
+    map.current = m
+    return () => { m.remove(); map.current = null }
+  }, [])
+
+  useEffect(() => {
+    const m = map.current
+    if (!m) return
+    const markers = spots.map((s) =>
+      new maplibregl.Marker({ element: pinElement(s, (id) => open.current(id)) }).setLngLat([s.lng, s.lat]).addTo(m),
+    )
+    return () => markers.forEach((mk) => mk.remove())
+  }, [spots])
+
+  return <div ref={box} className="map" />
 }
 
 type Filter = 'all' | 'fix' | 'change'
@@ -58,16 +100,7 @@ export function MapView({ spots, onOpen }: { spots: Spot[]; onOpen: (id: string)
   return (
     <div className="stack">
       <div className="map-wrap">
-        <MapContainer center={CENTER} zoom={15} className="map" zoomControl={false}>
-          <TileLayer
-            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-            url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
-          />
-          {shown.map((s) => (
-            <Marker key={s.id} position={[s.lat, s.lng]} icon={pinIcon(s)} title={`${s.title}. ${progress(s).label}`}
-              eventHandlers={{ click: () => onOpen(s.id) }} />
-          ))}
-        </MapContainer>
+        <QuietMap spots={shown} onOpen={onOpen} />
         <div className="map-overlay">
           <div className="search-pill">🔍 Dreta de l'Eixample</div>
           <div className="row chips">
