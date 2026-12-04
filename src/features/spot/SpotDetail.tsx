@@ -6,6 +6,7 @@ import type { Report, Spot } from '../../lib/types'
 import { CATEGORY_PHOTO, CITY_DAYS, STEPS, isFix } from '../../lib/steps'
 import { Capture } from './Capture'
 import { ProposalView } from '../proposal/ProposalView'
+import { CityWorksView } from '../city/CityWorksView'
 
 const KIND_LABEL = { photo: 'Photo', voice: 'Voice', text: 'Note' }
 
@@ -112,6 +113,8 @@ export function SpotDetail({ id, authorId, onBack }: { id: string; authorId?: st
             )}
           </section>
         )}
+
+        <CityWorksView lat={spot.lat} lng={spot.lng} />
 
         {adding && (
           <Capture

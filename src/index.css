@@ -107,3 +107,7 @@ img { max-width: 100%; border-radius: 10px; }
 .back-it { position: fixed; left: 0; right: 0; bottom: 0; padding: 24px 20px 30px; background: linear-gradient(180deg, rgba(255,255,255,0), #fff 32%); z-index: 700; max-width: 480px; margin: 0 auto; box-sizing: border-box; }
 .back-btn { width: 100%; height: 56px; border: 0; border-radius: 28px; background: var(--ink); color: #fff; font-weight: 600; font-size: 16px; display: flex; align-items: center; justify-content: center; gap: 8px; }
 .back-btn.joined { background: #E5F5EC; color: var(--ink); font-size: 15px; }
+.works { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.work { display: flex; flex-direction: column; gap: 2px; font-size: 14px; line-height: 1.4; }
+.work-title a { color: inherit; }
+.work-cost { color: var(--ink); font-weight: 600; }
