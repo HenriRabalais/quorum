@@ -53,7 +53,7 @@ export function You({ citizen, onOpen, onAbout }: { citizen: Citizen; onOpen: (i
           <button key={s.id} className="spot-row press" style={{ alignItems: 'center' }} onClick={() => onOpen(s.id)}>
             <span className="spot-photo" style={{ width: 64, height: 64, borderRadius: 14, backgroundImage: `url(${CATEGORY_PHOTO[s.category]})` }} aria-hidden="true" />
             <span className="spot-text">
-              <span className="spot-title">{s.title}</span>
+              <span className="row-title">{s.title}</span>
               <span className="muted-13">{progress(s).label}</span>
             </span>
           </button>

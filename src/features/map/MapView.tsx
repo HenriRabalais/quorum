@@ -208,7 +208,7 @@ export function SpotRow({ spot, onOpen, size = 88 }: { spot: Spot; onOpen: (id: 
     <button className="spot-row press" onClick={() => onOpen(spot.id)}>
       <span className="spot-photo" style={{ width: size, height: size, backgroundImage: `url(${CATEGORY_PHOTO[spot.category]})` }} aria-hidden="true" />
       <span className="spot-text">
-        <span className="spot-title">{spot.title}</span>
+        <span className="row-title">{spot.title}</span>
         <span className="muted-13">{CATEGORY_LABELS[spot.category]} · {isFix(spot.category) ? 'Fix' : 'Change'}</span>
         <span className="bar"><span style={{ width: `${p.pct}%`, background: p.color }} /></span>
         <span className="muted-13">{p.label}</span>
