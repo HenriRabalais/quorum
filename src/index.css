@@ -35,16 +35,15 @@ img { max-width: 100%; border-radius: 10px; }
 /* Map home */
 .map-wrap { position: relative; margin: 0 -16px; }
 .map { height: 58vh; min-height: 360px; background: #EEF0F2; }
-.map .leaflet-tile-pane { filter: grayscale(1) brightness(1.08) contrast(0.85); }
-.map-overlay { position: absolute; top: 12px; left: 12px; right: 12px; z-index: 500; display: flex; flex-direction: column; gap: 10px; pointer-events: none; }
+.map-overlay { position: absolute; top: 12px; left: 12px; right: 12px; z-index: 2; display: flex; flex-direction: column; gap: 10px; pointer-events: none; }
 .map-overlay > * { pointer-events: auto; }
 .search-pill { background: #fff; border-radius: 999px; padding: 12px 16px; font-weight: 600; box-shadow: 0 2px 10px rgba(15, 17, 20, 0.12); width: fit-content; }
 .chips { gap: 8px; }
 .chip { padding: 8px 14px; font-weight: 600; box-shadow: 0 1px 6px rgba(15, 17, 20, 0.10); border: 0; }
 .chip.on { background: var(--ink); color: #fff; }
-.pin { background: none; border: 0; }
+.pin { background: none; border: 0; padding: 0; cursor: pointer; }
 .pin-body { position: relative; width: 52px; height: 52px; }
-.leaflet-marker-icon .pin-body svg { position: absolute; inset: 0; z-index: 0; filter: drop-shadow(0 2px 4px rgba(15, 17, 20, 0.18)); }
+.pin-body svg { position: absolute; inset: 0; z-index: 0; filter: drop-shadow(0 2px 4px rgba(15, 17, 20, 0.18)); }
 .pin-emoji { position: absolute; inset: 0; z-index: 2; font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; line-height: 1; display: grid; place-items: center; font-size: 20px; }
 .pin-badge { position: absolute; z-index: 3; top: -4px; right: -6px; background: var(--ink); color: #fff; font-size: 11px; font-weight: 700; border-radius: 999px; padding: 2px 6px; }
 .sheet { background: #fff; border-radius: 20px 20px 0 0; margin: -28px -16px 0; padding: 20px 16px; position: relative; z-index: 600; box-shadow: 0 -4px 16px rgba(15, 17, 20, 0.06); }
