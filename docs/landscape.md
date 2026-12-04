@@ -120,9 +120,15 @@ room where it gets read, and an existing group with standing to follow it up. *I
   only a handful reached a vote ([Madrid quality plan](https://www.madrid.es/UnidadesDescentralizadas/Calidad/Observatorio_Ciudad/Plan_de_Calidad_2019_2023/Ficheros/Actuaciones:%20enfoque%20a%20la%20ciudadan%C3%ADa/Participaci%C3%B3n%20ciudadana.pdf))
   *(summary; the count of proposals that reached the vote is inferred, not stated)*.
 - **FixBCN**: an Open311 tool built inside Barcelona's council, with no trace of an outcome (section 1).
-- **The demo spot itself.** ⚠️ No school was found at the exact corner of Provença and Girona in this pass;
-  the nearest leads were an escola bressol at Provença 164–182 and a library at Girona 64–66. Confirm the
-  school before saying it on stage, or say "a school route".
+- **The demo spot has no school.** The city's own lists of schools
+  ([regulated education](https://opendata-ajuntament.barcelona.cat/data/en/dataset/educacio-ensenyament-reglat) and
+  [children's education](https://opendata-ajuntament.barcelona.cat/data/en/dataset/educacio-ensenyament-infantil),
+  Open Data BCN, downloaded 2026-12-04) show no school within 160 m of the corner of Provença and Girona. The
+  nearest are the Escola de Música de Barcelona (Mallorca 330, about 165 m) and two vocational centres at
+  Rosselló 303 (about 165 m). The corner was located from OpenStreetMap address points, so *computed*, within
+  about 30 m. The seed's demo spot (41.39755, 2.16745) sits about 120 m from that corner, on Girona between
+  Mallorca and Provença. The nearest school for young children is the Escola de la Concepció at Bruc 102,
+  about 250 m from the seed spot. Calling the demo spot a school crossing would be wrong on stage.
 
 ## 4. What to leverage
 
