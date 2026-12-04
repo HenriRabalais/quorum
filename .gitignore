@@ -26,3 +26,4 @@ dist-ssr
 # Local overrides (the shared Supabase URL and public key live in .env)
 .env.local
 .env.*.local
+supabase/.temp/
