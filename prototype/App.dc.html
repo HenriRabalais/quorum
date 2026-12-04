@@ -19,6 +19,8 @@ button:focus-visible,textarea:focus-visible{outline:3px solid #2563EB;outline-of
 @keyframes qUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes qSheet{from{transform:translateY(100%)}to{transform:none}}
 @keyframes qFade{from{opacity:0}to{opacity:1}}
+@keyframes qOpen{from{opacity:0;transform:scale(.88);border-radius:40px}to{opacity:1;transform:none;border-radius:0}}
+.q-open{animation:qOpen .5s cubic-bezier(.23,1,.32,1) both;overflow:hidden}
 @keyframes qPulse{0%{transform:scale(1);opacity:.5}100%{transform:scale(1.7);opacity:0}}
 @keyframes qPop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
 .q-up{animation:qUp .45s cubic-bezier(.23,1,.32,1) both}
@@ -31,21 +33,24 @@ button:focus-visible,textarea:focus-visible{outline:3px solid #2563EB;outline-of
 </helmet>
 <div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #FFFFFF; color: #0F1114; font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 15px; line-height: 1.4">
 
-<!-- ================= 1. SEES AN ISSUE (your walk-up video) ================= -->
+<!-- ================= 1. SEES AN ISSUE (your walk-up video). The real world, before the app. ================= -->
 <sc-if value="{{ isSee }}">
-<div style="position: absolute; inset: 0; background: #0F1114">
-  <video src="{{ seeVideo }}" poster="{{ seePoster }}" autoplay muted playsinline style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover" aria-label="{{ seeAria }}"></video>
-  <div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 320px; background: linear-gradient(180deg, rgba(15,17,20,0), rgba(15,17,20,.72))"></div>
-  <div class="q-up" style="position: absolute; left: 20px; right: 20px; bottom: 34px; display: flex; flex-direction: column; gap: 16px">
-    <p style="margin: 0; color: #FFFFFF; font-size: 20px; font-weight: 600; line-height: 1.25; text-wrap: balance">{{ seeLine }}</p>
-    <button onClick="{{ openQuorum }}" class="q-press" style="height: 56px; border: 0; border-radius: 28px; background: #FFFFFF; color: #0F1114; font-weight: 600; font-size: 15px; white-space: nowrap">Open Quorum</button>
-  </div>
-</div>
+<button onClick="{{ openQuorum }}" aria-label="{{ seeAria }}. Tap to open Quorum" style="position: absolute; inset: 0; border: 0; padding: 0; background: #0F1114; text-align: left; cursor: pointer">
+  <video src="{{ seeVideo }}" poster="{{ seePoster }}" autoplay muted playsinline loop style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></video>
+  <span aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 360px; background: linear-gradient(180deg, rgba(15,17,20,0), rgba(15,17,20,.78))"></span>
+  <span class="q-up" style="position: absolute; left: 24px; right: 24px; bottom: 48px; display: flex; flex-direction: column; gap: 24px">
+    <q style="quotes: '\201C' '\201D'; color: #FFFFFF; font-size: 28px; font-weight: 600; line-height: 1.2; text-wrap: balance">{{ seeLine }}</q>
+    <span style="color: #FFFFFF; font-size: 13px; line-height: 1.4; display: flex; align-items: center; gap: 8px">
+      <span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 4px; background: #FFFFFF; flex: none"></span>
+      Tap to open Quorum
+    </span>
+  </span>
+</button>
 </sc-if>
 
 <!-- ================= 2. HOME: THE MAP ================= -->
 <sc-if value="{{ isMap }}" hint-placeholder-val="{{ true }}">
-<div style="position: absolute; inset: 0">
+<div class="{{ mapOpenCls }}" style="position: absolute; inset: 0">
   <div id="q-map" role="application" aria-label="Map of Dreta de l'Eixample. Drag to move, pinch or scroll to zoom" style="position: absolute; inset: 0; overflow: hidden; touch-action: none; cursor: grab; background: #F2F4F7">
     <div data-q-layer style="position: absolute; left: 0; top: 0; width: 780px; height: 1688px; transform-origin: 0 0; transform: {{mapT}}; background: url(./photos/map-eixample-wide.jpg) 0 0 / 100% 100% no-repeat; will-change: transform"></div>
     <div aria-hidden="true" data-q-at="586,884,10" style="position: absolute; left: 0; top: 0; width: 20px; height: 20px; transform: {{dotT}}">
@@ -450,7 +455,7 @@ class Component extends DCLogic {
     const sort = s.sort || 'popular';
     const sheetOpen = !!s.sheetOpen;
     const set = (o) => this.setState(o);
-    const go = (to) => () => { this.clear(); set({ screen: to, sheetOpen: false, choosing: false, sumOpen: false }); };
+    const go = (to) => () => { this.clear(); set({ screen: to, sheetOpen: false, choosing: false, sumOpen: false, justOpened: false }); };
 
     // Steps every issue climbs (docs/civic-routes.md). Pastel placeholders until the brand colours are set.
     const STEPS = [
@@ -533,11 +538,12 @@ class Component extends DCLogic {
       seeVideo: story === 'bench' ? './media/see-bench.mp4' : './media/see-bins.mp4',
       seePoster: story === 'bench' ? './photos/bench-spot.jpg' : './photos/bins.jpg',
       seeAria: story === 'bench' ? 'Walking up to the planters on Passeig de Sant Joan' : 'Walking up to full bins on Carrer de Provença',
-      seeLine: story === 'bench' ? 'Nowhere to sit by the planters. A bench would help.' : 'The bins on the corner are full again.',
+      seeLine: story === 'bench' ? 'Nowhere to sit here. A bench would help.' : 'These bins are full again.',
       camVideo: story === 'bench' ? './media/camera-bench.mp4' : './media/camera-bins.mp4',
       camLoop: screen === 'camera' && !camFlow, camOnce: camFlow,
       camSkip: () => { this.clear(); set(story === 'bench' ? { screen: 'issue', cur: 'bench', voiced: { ...voiced, bench: true } } : { screen: 'note' }); },
-      openQuorum: go('map'),
+      openQuorum: () => { this.clear(); set({ screen: 'map', sheetOpen: false, choosing: false, justOpened: true }); },
+      mapOpenCls: s.justOpened && screen === 'map' ? 'q-open' : '',
       pins, list, top,
       mapT: `translate(${V.tx}px, ${V.ty}px) scale(${V.k})`, dotT: at(586, 884, 10),
       filters: [['all', 'All'], ['fix', 'Fix'], ['change', 'Change']].map(([id, label]) => ({
