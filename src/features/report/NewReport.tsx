@@ -5,6 +5,7 @@ import { useMemo, useState } from 'react'
 import { addReport, uploadMedia } from '../../lib/api'
 import { CATEGORY_LABELS, type Category } from '../../lib/types'
 import { CATEGORY_EMOJI, CATEGORY_PHOTO, CITY_DAYS, FIX_CATEGORIES } from '../../lib/steps'
+import { DEMO, stillAsFile, storyFor } from './demo'
 
 const CHANGE_CATEGORIES: Category[] = ['crossing', 'bike_lane', 'other']
 const DEMO_CORNER = { lat: 41.39841, lng: 2.16654 } // Provença × Girona, when the phone won't share its location
@@ -21,13 +22,17 @@ function here(): Promise<{ lat: number; lng: number }> {
 }
 
 export function NewReport({ track, authorId, onBack, onOpen }: { track: 'fix' | 'change'; authorId?: string; onBack: () => void; onOpen: (spotId: string) => void }) {
-  const [category, setCategory] = useState<Category | null>(null)
+  const [category, setCategory] = useState<Category | null>(track === 'fix' ? 'litter' : 'other') // the demo's bins, or its bench
   const [file, setFile] = useState<File | null>(null)
-  const [note, setNote] = useState('')
+  const [note, setNote] = useState(track === 'fix' ? 'The bins on this corner are full again. Bags end up on the pavement every evening.' : 'Older neighbours walk here every day and there is nowhere to sit.')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [sentId, setSentId] = useState<string | null>(null)
   const [pending, setPending] = useState<File | null>(null) // a photo just taken, waiting for Retake or Use photo
+  // The demo camera: Nick's recording of the phone taking the photo plays, then his still is the photo.
+  const story = storyFor(track)
+  const [shooting, setShooting] = useState(true)
+  const shot = () => { setShooting(false); stillAsFile(story).then(setPending) }
   const preview = useMemo(() => (file ? URL.createObjectURL(file) : null), [file])
   const pendingUrl = useMemo(() => (pending ? URL.createObjectURL(pending) : null), [pending])
   const photo = preview ?? (category ? CATEGORY_PHOTO[category] : null)
@@ -76,6 +81,18 @@ export function NewReport({ track, authorId, onBack, onOpen }: { track: 'fix' | 
     )
   }
 
+  if (shooting) {
+    return (
+      <div className="camera">
+        <video src={DEMO[story].camera} autoPlay muted playsInline onEnded={shot} aria-label="The phone camera taking a photo" />
+        <button className="camera-skip" onClick={shot} aria-label="Skip to the photo" />
+        <button className="round-btn camera-close" onClick={onBack} aria-label="Cancel and go back to the map">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0F1114" strokeWidth="2.8" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        </button>
+      </div>
+    )
+  }
+
   // Nick's photo check (prototype screen 4b): the photo full screen, with Retake or Use photo.
   if (pending && pendingUrl) {
     return (
@@ -87,14 +104,11 @@ export function NewReport({ track, authorId, onBack, onOpen }: { track: 'fix' | 
             <h2 className="sheet-h">{track === 'fix' ? 'Can you see the problem clearly?' : 'Can you see the spot clearly?'}</h2>
             <span className="review-where">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="2.2" strokeLinejoin="round" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
-              Dreta de l'Eixample
+              {DEMO[story].where}
             </span>
           </div>
           <div className="row" style={{ gap: 10 }}>
-            <label className="retake press">
-              Retake
-              <input type="file" accept="image/*" capture="environment" onChange={(e) => e.target.files?.[0] && setPending(e.target.files[0])} />
-            </label>
+            <button className="retake press" onClick={() => { setPending(null); setShooting(true) }}>Retake</button>
             <button className="use-photo press" onClick={() => { setFile(pending); setPending(null) }}>Use photo</button>
           </div>
         </div>
@@ -108,13 +122,6 @@ export function NewReport({ track, authorId, onBack, onOpen }: { track: 'fix' | 
         <button className="round-btn" onClick={onBack} aria-label="Discard and go back to the map">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0F1114" strokeWidth="2.8" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
         </button>
-        {!preview && (
-          <label>
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#5F6673" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" /><circle cx="12" cy="13" r="3.5" /></svg>
-            Take a photo
-            <input type="file" accept="image/*" capture="environment" onChange={(e) => e.target.files?.[0] && setPending(e.target.files[0])} />
-          </label>
-        )}
       </div>
       <div className="note-body">
         <label htmlFor="q-note" className="sheet-h">Add a note</label>

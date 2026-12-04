@@ -8,6 +8,8 @@ import { SpotDetail } from './features/spot/SpotDetail'
 import { About } from './features/about/About'
 import { NewReport } from './features/report/NewReport'
 import { Following, You } from './features/you/Following'
+import { WalkUp } from './features/report/WalkUp'
+import { launchStory } from './features/report/demo'
 
 type Tab = 'map' | 'follow' | 'you'
 
@@ -24,6 +26,7 @@ export default function App() {
   const [showAbout, setShowAbout] = useState(false)
   const [reporting, setReporting] = useState<'fix' | 'change' | null>(null)
   const [tab, setTab] = useState<Tab>('map')
+  const [walkUp, setWalkUp] = useState(true) // the demo opens on the walk-up, once per load
 
   useEffect(() => {
     const load = () => listSpots().then(setSpots)
@@ -43,8 +46,10 @@ export default function App() {
       </main>
     )
 
+  if (walkUp) return <WalkUp story={launchStory()} onOpen={() => setWalkUp(false)} />
+
   return (
-    <main className="app bare">
+    <main className="app bare opening">
       {reporting ? (
         <NewReport
           track={reporting}
