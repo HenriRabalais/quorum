@@ -5,11 +5,13 @@ import type { Citizen, Spot } from './lib/types'
 import { SignIn } from './features/auth/SignIn'
 import { MapView } from './features/map/MapView'
 import { SpotDetail } from './features/spot/SpotDetail'
+import { About } from './features/about/About'
 
 export default function App() {
   const [citizen, setCitizen] = useState<Citizen | null>(currentCitizen())
   const [spots, setSpots] = useState<Spot[]>([])
   const [openId, setOpenId] = useState<string | null>(null)
+  const [showAbout, setShowAbout] = useState(false)
 
   useEffect(() => {
     const load = () => listSpots().then(setSpots)
@@ -21,9 +23,14 @@ export default function App() {
     <main className="app">
       <header className="row between">
         <h1>Quorum</h1>
-        {citizen && <span className="muted">{citizen.display_name}</span>}
+        <span className="row">
+          <button className="link muted" onClick={() => setShowAbout(true)}>About</button>
+          {citizen && <span className="muted">{citizen.display_name}</span>}
+        </span>
       </header>
-      {!citizen ? (
+      {showAbout ? (
+        <About onBack={() => setShowAbout(false)} />
+      ) : !citizen ? (
         <SignIn onDone={setCitizen} />
       ) : openId ? (
         <SpotDetail id={openId} authorId={citizen.id} onBack={() => setOpenId(null)} />
