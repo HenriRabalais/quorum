@@ -23,7 +23,7 @@ Each person works in their own folder, so we can all push to `main` without step
 |---|---|---|
 | `src/features/auth` | Henri | DNI/NIE neighbour check |
 | `src/features/map` | Valky | Map of spots, progress rings, "close to you" list |
-| `src/features/spot` | Exi | Spot detail, capture (photo, voice, text) |
+| `src/features/spot` | Alexis | Spot detail, capture (photo, voice, text) |
 | `src/lib` | Henri | Database calls (`api.ts`) and the shared types (`types.ts`) |
 | `supabase` | Henri | Schema and demo data |
 

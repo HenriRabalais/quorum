@@ -1,4 +1,4 @@
-// Owner: Exi. A spot's voices and the button to add yours.
+// Owner: Alexis. A spot's voices and the button to add yours.
 import { useEffect, useState } from 'react'
 import { getSpot, listReports, onChanges } from '../../lib/api'
 import type { Report, Spot } from '../../lib/types'

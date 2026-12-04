@@ -1,4 +1,4 @@
-// Owner: Exi. Add a photo or text note to a spot. Voice recording is the next step to build here.
+// Owner: Alexis. Add a photo or text note to a spot. Voice recording is the next step to build here.
 import { useState } from 'react'
 import { addReport, uploadMedia } from '../../lib/api'
 import type { ReportKind, Spot } from '../../lib/types'
