@@ -273,7 +273,13 @@ button:focus-visible,textarea:focus-visible{outline:3px solid #2563EB;outline-of
   <div style="padding: 4px 20px 0; display: flex; flex-direction: column; gap: 20px">
     <div style="display: flex; flex-direction: column; gap: 6px">
       <h1 style="margin: 0; font-weight: 600; font-size: 28px; line-height: 1.15; text-wrap: balance">{{ cur.title }}</h1>
-      <p style="margin: 0; font-size: 15px; line-height: 1.4; color: #5F6673">{{ cur.addr }}</p>
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+        <p style="margin: 0; font-size: 15px; line-height: 1.4; color: #5F6673; min-width: 0">{{ cur.addr }}</p>
+        <button aria-label="Navigate to {{ cur.addr }}" class="q-press" style="flex: none; height: 32px; padding: 0 12px 0 10px; border-radius: 16px; border: 1px solid rgba(15,17,20,.1); background: #FFFFFF; color: #4C8DFF; font-size: 13px; font-weight: 600; white-space: nowrap; display: flex; align-items: center; gap: 6px">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#4C8DFF" aria-hidden="true"><path d="M21 3 3 10.5l7.5 3 3 7.5z"></path></svg>
+          Navigate
+        </button>
+      </div>
     </div>
 
     <section aria-label="Progress" style="background: #F6F7F9; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 14px">
