@@ -1,9 +1,10 @@
-// Owner: Henri, from Nick's core flow in prototype/ (FixChoose, FixCamera, FixNote): report something new from
-// the map. Fixes go to the city's repair service; changes gather neighbours first.
-import { useState } from 'react'
+// Owner: Henri, from Nick's core flow in prototype/App.dc.html (screens 4–6): after choosing Fix or Change on the
+// map, the neighbour takes a photo, adds a note and sends it; then a confirmation. Fixes go on to the city's
+// repair service from the spot's page; changes gather neighbours first.
+import { useMemo, useState } from 'react'
 import { addReport, uploadMedia } from '../../lib/api'
 import { CATEGORY_LABELS, type Category } from '../../lib/types'
-import { CATEGORY_EMOJI, FIX_CATEGORIES } from '../../lib/steps'
+import { CATEGORY_EMOJI, CATEGORY_PHOTO, CITY_DAYS, FIX_CATEGORIES } from '../../lib/steps'
 
 const CHANGE_CATEGORIES: Category[] = ['crossing', 'bike_lane', 'other']
 const DEMO_CORNER = { lat: 41.39841, lng: 2.16654 } // Provença × Girona, when the phone won't share its location
@@ -19,13 +20,15 @@ function here(): Promise<{ lat: number; lng: number }> {
   })
 }
 
-export function NewReport({ authorId, onBack, onDone }: { authorId?: string; onBack: () => void; onDone: (spotId: string) => void }) {
-  const [track, setTrack] = useState<'fix' | 'change' | null>(null)
+export function NewReport({ track, authorId, onBack, onOpen }: { track: 'fix' | 'change'; authorId?: string; onBack: () => void; onOpen: (spotId: string) => void }) {
   const [category, setCategory] = useState<Category | null>(null)
   const [file, setFile] = useState<File | null>(null)
   const [note, setNote] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  const [sentId, setSentId] = useState<string | null>(null)
+  const preview = useMemo(() => (file ? URL.createObjectURL(file) : null), [file])
+  const photo = preview ?? (category ? CATEGORY_PHOTO[category] : null)
 
   async function send() {
     if (!category) return
@@ -38,7 +41,7 @@ export function NewReport({ authorId, onBack, onDone }: { authorId?: string; onB
         kind: file ? 'photo' : 'text', ...where, category, text: note || undefined, mediaUrl, authorId,
         title: note ? note.slice(0, 60) : `${CATEGORY_LABELS[category]} here`,
       })
-      onDone(report.spot_id)
+      setSentId(report.spot_id)
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e))
     } finally {
@@ -46,43 +49,61 @@ export function NewReport({ authorId, onBack, onDone }: { authorId?: string; onB
     }
   }
 
+  if (sentId && category) {
+    const city = CITY_DAYS[category]
+    return (
+      <div className="sent">
+        <div className="sent-mid">
+          <span className="sent-photo" style={{ backgroundImage: photo ? `url(${photo})` : undefined }}>
+            <span className="sent-check">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg>
+            </span>
+          </span>
+          <div className="stack-tight" style={{ gap: 8, maxWidth: 300, textAlign: 'center' }}>
+            <h1>On the map</h1>
+            <p className="muted-15">
+              {track === 'fix'
+                ? `Neighbours can see it now. Next, report it to the city's repair service from its page.${city ? ` The city usually closes ${city.what} here within ${city.days} days.` : ''}`
+                : 'Neighbours nearby can back it now. At 25 it becomes a formal petition to the Eixample District.'}
+            </p>
+          </div>
+        </div>
+        <button className="black-btn press" onClick={() => onOpen(sentId)}>{track === 'fix' ? 'Report it to the city' : 'See it'}</button>
+        <button className="link muted" style={{ alignSelf: 'center' }} onClick={onBack}>Back to the map</button>
+      </div>
+    )
+  }
+
   return (
-    <div className="stack">
-      <button className="link" onClick={onBack}>← Back to the map</button>
-      <h2 className="issue-title">What did you notice?</h2>
-
-      <button className={`choice ${track === 'fix' ? 'on' : ''}`} onClick={() => { setTrack('fix'); setCategory(null) }}>
-        <strong>🔧 Something is broken or dirty</strong>
-        <span className="muted small">It goes to the city's repair service. One report is enough.</span>
-      </button>
-      <button className={`choice ${track === 'change' ? 'on' : ''}`} onClick={() => { setTrack('change'); setCategory(null) }}>
-        <strong>🌱 Something could be better</strong>
-        <span className="muted small">Neighbours back it first. At 25 it becomes a petition to the district.</span>
-      </button>
-
-      {track && (
-        <div className="row chips wrap">
+    <div className="note-page">
+      <div className="note-photo" style={{ backgroundImage: preview ? `url(${preview})` : undefined }}>
+        <button className="round-btn" onClick={onBack} aria-label="Discard and go back to the map">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0F1114" strokeWidth="2.8" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        </button>
+        {!preview && (
+          <label>
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#5F6673" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" /><circle cx="12" cy="13" r="3.5" /></svg>
+            Take a photo
+            <input type="file" accept="image/*" capture="environment" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
+          </label>
+        )}
+      </div>
+      <div className="note-body">
+        <label htmlFor="q-note" className="sheet-h">Add a note</label>
+        <div className="chips">
           {(track === 'fix' ? FIX_CATEGORIES : CHANGE_CATEGORIES).map((c) => (
-            <button key={c} className={`chip ${category === c ? 'on' : ''}`} onClick={() => setCategory(c)}>
+            <button key={c} className={`chip ${category === c ? 'on' : ''}`} aria-pressed={category === c} onClick={() => setCategory(c)}>
               {CATEGORY_EMOJI[c]} {CATEGORY_LABELS[c]}
             </button>
           ))}
         </div>
-      )}
-
-      {category && (
-        <div className="panel route">
-          <label className="stack-tight">
-            <strong>Add a photo</strong>
-            <input type="file" accept="image/*" capture="environment" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
-          </label>
-          <textarea placeholder="What did you see? (optional)" value={note} onChange={(e) => setNote(e.target.value)} />
-          <button className="back-btn" disabled={busy} onClick={send}>
-            {busy ? 'Sending…' : track === 'fix' ? 'Put it on the map' : 'Ask neighbours to back it'}
-          </button>
-          {error && <span className="error small">{error}</span>}
-        </div>
-      )}
+        <textarea id="q-note" rows={3} placeholder="What did you see?" value={note} onChange={(e) => setNote(e.target.value)} />
+        {error && <span className="error small">{error}</span>}
+        <span className="spacer" />
+        <button className="black-btn press" disabled={busy || !category} onClick={send}>
+          {busy ? 'Sending…' : !category ? 'Pick what it is' : track === 'fix' ? 'Put it on the map' : 'Ask neighbours to back it'}
+        </button>
+      </div>
     </div>
   )
 }

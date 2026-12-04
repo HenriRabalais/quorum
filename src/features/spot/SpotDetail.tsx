@@ -145,7 +145,7 @@ export function SpotDetail({ id, authorId, onBack }: { id: string; authorId?: st
           {joined ? (
             <div className="back-btn joined" role="status">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B7A53" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg>
-              You're in. We'll tell you when it moves.
+              Your voice is in. We'll keep you posted.
             </div>
           ) : null}
           {joined ? (
@@ -159,7 +159,7 @@ export function SpotDetail({ id, authorId, onBack }: { id: string; authorId?: st
               }}
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="2.8" strokeLinecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
-              {isFix(spot.category) ? "Me too, I've seen it" : 'Me too, back this'}
+              {isFix(spot.category) ? "Me too, I've seen it" : 'Add your voice'}
             </button>
           )}
         </div>

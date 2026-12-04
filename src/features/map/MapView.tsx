@@ -9,8 +9,9 @@ import { CATEGORY_LABELS } from '../../lib/types'
 import { CATEGORY_EMOJI, CATEGORY_PHOTO, isFix, progress } from '../../lib/steps'
 
 const CENTER: [number, number] = [2.1655, 41.3955] // Eixample, Barcelona (lng, lat)
-const RING = 2 * Math.PI * 21
+const RING = 2 * Math.PI * 27
 
+// Nick's pin: a 64 px white disc, a 5 px ring filling towards the next step, the emoji, and a count badge.
 function pinElement(spot: Spot, onOpen: (id: string) => void) {
   const p = progress(spot)
   const dash = `${((RING * p.pct) / 100).toFixed(1)} ${RING.toFixed(1)}`
@@ -19,10 +20,11 @@ function pinElement(spot: Spot, onOpen: (id: string) => void) {
   el.type = 'button'
   el.setAttribute('aria-label', `${spot.title}. ${p.label}`)
   el.innerHTML = `<div class="pin-body">
-      <svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true">
-        <circle cx="26" cy="26" r="21" fill="#fff" stroke="#E6E9ED" stroke-width="4"/>
-        <circle cx="26" cy="26" r="21" fill="none" stroke="${p.color}" stroke-width="4" stroke-linecap="round"
-          stroke-dasharray="${dash}" transform="rotate(-90 26 26)"/>
+      <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="29" fill="#FFFFFF"/>
+        <circle cx="32" cy="32" r="27" fill="none" stroke="#ECEFF3" stroke-width="5"/>
+        <circle cx="32" cy="32" r="27" fill="none" stroke="${p.color}" stroke-width="5" stroke-linecap="round"
+          stroke-dasharray="${dash}" transform="rotate(-90 32 32)"/>
       </svg>
       <span class="pin-emoji">${CATEGORY_EMOJI[spot.category]}</span>
       <span class="pin-badge">${spot.report_count}</span>
@@ -75,10 +77,11 @@ function QuietMap({ spots, onOpen }: { spots: Spot[]; onOpen: (id: string) => vo
 type Filter = 'all' | 'fix' | 'change'
 type Sort = 'popular' | 'recent'
 
-export function MapView({ spots, onOpen, onReport }: { spots: Spot[]; onOpen: (id: string) => void; onReport?: () => void }) {
+export function MapView({ spots, onOpen, onReport }: { spots: Spot[]; onOpen: (id: string) => void; onReport?: (track: 'fix' | 'change') => void }) {
   const [filter, setFilter] = useState<Filter>('all')
   const [sort, setSort] = useState<Sort>('popular')
-  const [showAll, setShowAll] = useState(false)
+  const [open, setOpen] = useState(false)
+  const [choosing, setChoosing] = useState(false)
 
   const shown = useMemo(
     () => spots.filter((s) => filter === 'all' || (filter === 'fix') === isFix(s.category)),
@@ -98,75 +101,117 @@ export function MapView({ spots, onOpen, onReport }: { spots: Spot[]; onOpen: (i
   const top = spots.filter((s) => !isFix(s.category) && s.status !== 'fixed').sort((a, b) => b.report_count - a.report_count)[0]
 
   return (
-    <div className="stack">
-      <div className="map-wrap">
-        <QuietMap spots={shown} onOpen={onOpen} />
-        {onReport && <button className="report-fab" onClick={onReport}>+ Report something</button>}
-        <div className="map-overlay">
-          <div className="search-pill">🔍 Dreta de l'Eixample</div>
-          <div className="row chips">
-            {(
-              [
-                ['all', 'All'],
-                ['fix', '🔧 Fix'],
-                ['change', '🌱 Change'],
-              ] as [Filter, string][]
-            ).map(([id, label]) => (
-              <button key={id} className={`chip ${filter === id ? 'on' : ''}`} aria-pressed={filter === id} onClick={() => setFilter(id)}>
-                {label}
-              </button>
-            ))}
-          </div>
+    <div className="home">
+      <QuietMap spots={shown} onOpen={onOpen} />
+
+      <div className="map-overlay">
+        <div className="search-pill">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F1114" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+          <span>Dreta de l'Eixample</span>
+        </div>
+        <div className="chips">
+          {(
+            [
+              ['all', 'All'],
+              ['fix', 'Fix'],
+              ['change', 'Change'],
+            ] as [Filter, string][]
+          ).map(([id, label]) => (
+            <button key={id} className={`chip ${filter === id ? 'on' : ''}`} aria-pressed={filter === id} onClick={() => setFilter(id)}>
+              {label}
+            </button>
+          ))}
         </div>
       </div>
 
-      <div className="sheet stack">
-        <div>
-          <h2 className="sheet-title">Dreta de l'Eixample</h2>
-          <span className="muted">{showAll ? `${list.length} spots nearby` : 'The change most neighbours want'}</span>
-        </div>
+      {onReport && !open && (
+        <button className="report-fab press" aria-label="Report something here" onClick={() => setChoosing(true)}>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+        </button>
+      )}
 
-        {showAll && (
-          <div className="segmented">
-            {(
-              [
-                ['popular', 'Most popular'],
-                ['recent', 'Most recent'],
-              ] as [Sort, string][]
-            ).map(([id, label]) => (
-              <button key={id} className={sort === id ? 'on' : ''} onClick={() => setSort(id)}>
-                {label}
-              </button>
-            ))}
+      <div className={`drawer ${open ? 'open' : ''}`}>
+        <button className="drawer-head" aria-expanded={open} onClick={() => setOpen(!open)}>
+          <span className="grabber" aria-hidden="true" />
+          <span className="drawer-title">Dreta de l'Eixample</span>
+          <span className="drawer-sub">{open ? `${list.length} issues nearby` : 'The change most neighbours want'}</span>
+        </button>
+        {!open && top && (
+          <div className="drawer-top">
+            <SpotRow spot={top} onOpen={onOpen} size={80} />
           </div>
         )}
-
-        {(showAll ? list : top ? [top] : []).map((s) => (
-          <SpotCard key={s.id} spot={s} onOpen={onOpen} />
-        ))}
-
-        <button className="link accent" onClick={() => setShowAll(!showAll)}>
-          {showAll ? 'Show less' : `See all ${shown.length} spots nearby`}
-        </button>
+        {open && (
+          <>
+            <div className="segmented" role="radiogroup" aria-label="Sort issues">
+              {(
+                [
+                  ['popular', 'Most popular'],
+                  ['recent', 'Most recent'],
+                ] as [Sort, string][]
+              ).map(([id, label]) => (
+                <button key={id} role="radio" aria-checked={sort === id} className={sort === id ? 'on' : ''} onClick={() => setSort(id)}>
+                  {label}
+                </button>
+              ))}
+            </div>
+            <div className="drawer-list">
+              {list.map((s) => (
+                <SpotRow key={s.id} spot={s} onOpen={onOpen} />
+              ))}
+            </div>
+            <div className="drawer-fade" aria-hidden="true" />
+          </>
+        )}
       </div>
+
+      {choosing && onReport && (
+        <div className="choose">
+          <button className="scrim" aria-label="Close" onClick={() => setChoosing(false)} />
+          <div role="dialog" aria-label="What did you notice?" className="choose-sheet">
+            <span className="grabber" aria-hidden="true" />
+            <div className="stack-tight">
+              <h2 className="sheet-h">What did you notice?</h2>
+              <p className="muted-15">Pinned where you're standing.</p>
+            </div>
+            <div className="choose-list">
+              <button className="choose-card press" onClick={() => { setChoosing(false); onReport('fix') }}>
+                <span className="choose-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F1114" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L4 17l3 3 5.2-5.2a4 4 0 0 0 5.3-5.3l-2.6 2.6-2.5-.5-.5-2.5z" /></svg>
+                </span>
+                <span className="stack-tight grow">
+                  <strong>Fix</strong>
+                  <span className="muted-13">Something is broken or dirty. It goes to the city's repair service.</span>
+                </span>
+              </button>
+              <button className="choose-card press" onClick={() => { setChoosing(false); onReport('change') }}>
+                <span className="choose-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F1114" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 20V10" /><path d="M12 10c0-3.5 2.5-6 6-6 0 3.5-2.5 6-6 6z" /><path d="M12 13c0-2.8-2-5-5-5 0 2.8 2 5 5 5z" /></svg>
+                </span>
+                <span className="stack-tight grow">
+                  <strong>Change</strong>
+                  <span className="muted-13">Something could be better. Neighbours back it first.</span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }
 
-function SpotCard({ spot, onOpen }: { spot: Spot; onOpen: (id: string) => void }) {
+// Nick's list row: a square photo, the title, where it is, and a thin bar towards the next step.
+export function SpotRow({ spot, onOpen, size = 88 }: { spot: Spot; onOpen: (id: string) => void; size?: number }) {
   const p = progress(spot)
   return (
-    <button className="spot-card" onClick={() => onOpen(spot.id)}>
-      <img src={CATEGORY_PHOTO[spot.category]} alt="" />
-      <span className="stack-tight">
-        <strong>{spot.title}</strong>
-        <span className="muted">
-          {CATEGORY_EMOJI[spot.category]} {CATEGORY_LABELS[spot.category]} · {isFix(spot.category) ? 'Fix' : 'Change'}
-        </span>
-        <span className="bar">
-          <span style={{ width: `${p.pct}%`, background: p.color }} />
-        </span>
-        <span className="muted small">{p.label}</span>
+    <button className="spot-row press" onClick={() => onOpen(spot.id)}>
+      <span className="spot-photo" style={{ width: size, height: size, backgroundImage: `url(${CATEGORY_PHOTO[spot.category]})` }} aria-hidden="true" />
+      <span className="spot-text">
+        <span className="spot-title">{spot.title}</span>
+        <span className="muted-13">{CATEGORY_LABELS[spot.category]} · {isFix(spot.category) ? 'Fix' : 'Change'}</span>
+        <span className="bar"><span style={{ width: `${p.pct}%`, background: p.color }} /></span>
+        <span className="muted-13">{p.label}</span>
       </span>
     </button>
   )
