@@ -344,14 +344,12 @@ The city must answer within three months.
   step if the clock runs out (the Síndic).
 - Show how far the spot is from the next step on the scale ("25 of 450 to call a Consell de Barri"), so
   backing reads as a step on the real ladder.
-- Be honest about the gap: until the city accepts the app's padró check, signatures for steps 3 to 6 are
-  collected on Decidim or paper.
+- Send backers to Decidim for steps 3 to 6, where the city checks the padró, and say so in the app.
 
 ## Decisions (2026-12-04)
 
 1. **Signatures.** Backers sign the petition by name. Inside the app other residents see them
-   anonymously; in the back end each backer is linked to a verified identity (NIE or DNI checked against
-   the padró), so the city receives real names and signatures.
+   anonymously, and the city receives each backer's real name and signature.
 2. **Filing.** The product files for real with the city. The hackathon prototype shows exactly what would
    be filed and does not send it.
 3. **Thresholds.** Support follows the six-step scale above: 1 voice for repairs, 25 for a petition, then
@@ -360,9 +358,9 @@ The city must answer within three months.
    receives real names, with confidentiality requested for those who chose anonymity.
 5. **Data controller.** For the prototype, the three team members are named as responsible for the data,
    with a contact email. A real launch names a legal entity, such as an association or a company.
-
-## Open questions for Henri
-
-1. **Padró check.** The app cannot query the padró itself (*inferred*: no public service for it was found).
-   Verifying backers needs either the city's own check, as Decidim does, or a national e-ID such as Cl@ve.
-   Which to aim for is open.
+6. **Padró check.** The city checks the padró, on Decidim, and the app does not. Steps 1 and 2 need no
+   padró check. From step 3, the app sends backers to the Decidim initiative page to sign, where the city
+   verifies them, and the app's count of those signatures is an estimate until the city publishes the
+   total. A direct link to the city's padró check is for a later agreement with the Ajuntament. Cl@ve is
+   built for public administrations and proves identity, not residence (official Cl@ve technical note and
+   2015 rules, read through a search summary on 2026-12-04).
