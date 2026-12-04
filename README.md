@@ -39,8 +39,9 @@ change with it.
 `supabase/schema.sql` builds the tables, and `supabase/seed.sql` loads the demo data: run both in
 the Supabase SQL Editor. Running the seed again resets the demo. The demo spot ("Unsafe crossing by
 the school", Provença × Girona) starts at 24 of 25 voices, so the report added on stage tips it into
-drafting.
+drafting. To rehearse again, call `resetDemo()` (or run `select reset_demo();` in the SQL Editor):
+it removes the voices added since seeding and puts the spot back to 24.
 
 Calls the app can make (all in `src/lib/api.ts`): `listSpots`, `getSpot`, `listReports`,
 `nearbySpots`, `addReport` (joins the nearest matching spot within 30 m or starts a new one),
-`uploadMedia`, `getProposal`, `onChanges` (live updates).
+`uploadMedia`, `getProposal`, `onChanges` (live updates), `resetDemo`.

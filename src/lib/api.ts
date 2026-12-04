@@ -73,11 +73,17 @@ export async function getProposal(spotId: string): Promise<Proposal | null> {
 // Calls back whenever any report or spot changes, so progress rings update live on every screen.
 export function onChanges(callback: () => void): () => void {
   const channel = supabase
-    .channel('groundswell')
+    .channel(`groundswell-${crypto.randomUUID()}`)
     .on('postgres_changes', { event: '*', schema: 'public', table: 'reports' }, callback)
     .on('postgres_changes', { event: '*', schema: 'public', table: 'spots' }, callback)
     .subscribe()
   return () => {
     supabase.removeChannel(channel)
   }
+}
+
+// Puts the demo spot back to 24 of 25 for another rehearsal.
+export async function resetDemo(): Promise<void> {
+  const { error } = await supabase.rpc('reset_demo')
+  if (error) throw error
 }

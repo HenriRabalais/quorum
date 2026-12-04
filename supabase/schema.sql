@@ -142,6 +142,20 @@ begin
   end loop;
 end $$;
 
+-- Puts the demo spot back to 24 of 25: removes voices added after seeding and any proposal.
+create or replace function reset_demo() returns void language sql security definer set search_path = public as $$
+  delete from reports where spot_id = '10000000-0000-0000-0000-000000000001'
+    and created_at > (select created_at from spots where id = '10000000-0000-0000-0000-000000000001');
+  delete from proposals where spot_id = '10000000-0000-0000-0000-000000000001';
+  update spots set status = 'open' where id = '10000000-0000-0000-0000-000000000001';
+$$;
+
+-- Let the app's public key reach the tables, view and functions.
+grant usage on schema public to anon, authenticated;
+grant select, insert, update on citizens, spots, reports, proposals to anon, authenticated;
+grant select on spots_with_counts to anon, authenticated;
+grant execute on function distance_m, nearby_spots, add_report, reset_demo to anon, authenticated;
+
 -- Photos and voice notes: a public bucket the app can upload to.
 insert into storage.buckets (id, name, public)
   values ('report-media', 'report-media', true)
