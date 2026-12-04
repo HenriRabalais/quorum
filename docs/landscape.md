@@ -149,3 +149,30 @@ room where it gets read, and an existing group with standing to follow it up. *I
   ([AFA proposals](https://www.decidim.barcelona/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBdGNwIiwiZXhwIjpudWxsLCJwdXIiOiJibG9iX2lkIn19--fc7324619fb52716474608e222a8950104854f57/CB-SAFA-211216-Docu-Propostes_per_AFA.pdf))
   *(summary)*.
 - **Revolta Escolar**, for reach and press around school streets.
+
+## 5. Mechanisms that avoid the traps
+
+How the app turns each trap in section 3 into a feature. *Inferred* from sections 1 to 3 and from
+civic-routes.md; none of this is built yet.
+
+1. **Repairs go to the city's app.** Lighting, litter, vandalism, repair and fallen-tree reports skip the
+   25-voice threshold. The spot offers "Report on Barcelona a la Butxaca" with the place and description
+   filled in, and stores the codi IRIS the resident gets back. Later voices on the spot add evidence to
+   that ticket.
+2. **The spot shows who decides and the clock.** A spot in drafting names its addressee ("Petition to the
+   Districte de l'Eixample under Organic Law 4/2001"), the deadlines (acknowledgement within 10 days, a
+   reasoned answer within 3 months), the next Consell de Barri for its barri, read from decidim.barcelona,
+   and, once the 3 months pass without an answer, a prepared complaint to the Síndic de Greuges. A spot
+   counts as a success when the city answers, and the answer is shown on the spot.
+3. **Voices are backing, and the petition carries names.** The app calls a voice "a neighbour backing this".
+   The petition lists every backer who signed by name. From the 1% neighbourhood step up, backers sign on
+   decidim.barcelona, where the city checks the padró, and the app shows its own count as an estimate.
+4. **Local groups carry the petition.** When a spot reaches its threshold, the draft goes first to the
+   barri's neighbourhood association and, near a school, the school's AFA, inviting them to co-sign and to
+   read it at the Consell de Barri. Each barri has one listed carrier contact in the app's data.
+5. **The ask is one concrete measure.** Claude's draft asks for a single, specific, low-cost change drawn
+   from the voices (for example, a longer pedestrian phase on the Provença light), and names the city
+   programme it fits, such as *Protegim les escoles*, as context.
+
+**For the demo:** mechanism 2 is the one to show, as text on the spot page. Mechanism 1 is a small
+change in category routing. Mechanisms 3 to 5 are pitch lines.
