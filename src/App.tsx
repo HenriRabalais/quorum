@@ -20,7 +20,7 @@ export default function App() {
   return (
     <main className="app">
       <header className="row between">
-        <h1>Groundswell</h1>
+        <h1>Quorum</h1>
         {citizen && <span className="muted">{citizen.display_name}</span>}
       </header>
       {!citizen ? (

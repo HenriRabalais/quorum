@@ -1,4 +1,4 @@
-# Groundswell
+# Quorum
 
 Walk the city, pin a photo, voice note or text to the spot you want changed. When 25 neighbours pile
 onto the same spot, AI drafts the proposal and sends it to the city. The concept, demo story and

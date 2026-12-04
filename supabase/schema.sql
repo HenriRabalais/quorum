@@ -1,4 +1,4 @@
--- Groundswell schema, following the data model in the team hub.
+-- Quorum schema, following the data model in the team hub.
 -- Paste into Supabase → SQL Editor → Run. Safe to run again.
 -- Prototype rules: anyone with the app can read everything and add reports.
 
