@@ -61,7 +61,13 @@ export interface Proposal {
   title: string
   summary: string
   asks: string[]
-  evidence: { voice?: number; photo?: number; text?: number }
+  evidence: {
+    voice?: number
+    photo?: number
+    text?: number
+    // The city's own IRIS records near the spot, from its open data.
+    city?: { total: number; by_area: Record<string, number>; period: string; radius_m: number }
+  }
   letter: string | null
   status: 'draft' | 'sent'
   sent_at: string | null

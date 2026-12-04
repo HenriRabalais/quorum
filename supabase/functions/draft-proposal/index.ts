@@ -20,9 +20,41 @@ const Draft = z.object({
   letter: z.string().describe('The full formal petition letter in Catalan, ready to file'),
 })
 
+// Barcelona's IRIS open data: past incident reports, complaints and suggestions, one file per closing year.
+// Read-only history; it can't be filed to. https://opendata-ajuntament.barcelona.cat/data/en/dataset/iris
+const IRIS_SQL = 'https://opendata-ajuntament.barcelona.cat/data/api/3/action/datastore_search_sql'
+const IRIS_FILES = ['efc9fd4d-a812-427c-846d-a086d22012a4', 'eae9a19a-4543-45db-bc13-3e3073b58324'] // closed in 2025, closed Jan–Mar 2026
+const IRIS_PERIOD = 'January 2025 to March 2026'
+const NOT_A_PROBLEM = ['CONSULTA', 'QUERY', 'AGRAIMENT', 'THANKS'] // questions and thanks
+
+// Counts the city's own records within about 100 m of a point, by area. Null if the city's server fails.
+async function cityRecords(lat: number, lng: number) {
+  const box = `"LATITUD" BETWEEN ${lat - 0.0009} AND ${lat + 0.0009} AND "LONGITUD" BETWEEN ${lng - 0.0012} AND ${lng + 0.0012}`
+  const skip = NOT_A_PROBLEM.map((t) => `'${t}'`).join(',')
+  try {
+    const results = await Promise.all(
+      IRIS_FILES.map(async (file) => {
+        const sql = `SELECT "AREA", count(*) n FROM "${file}" WHERE ${box} AND "TIPUS" NOT IN (${skip}) GROUP BY 1`
+        const res = await fetch(`${IRIS_SQL}?sql=${encodeURIComponent(sql)}`, { signal: AbortSignal.timeout(10_000) })
+        const body = await res.json()
+        return body.result.records as { AREA: string; n: string }[]
+      }),
+    )
+    const by_area: Record<string, number> = {}
+    for (const r of results.flat()) by_area[r.AREA] = (by_area[r.AREA] ?? 0) + Number(r.n)
+    const total = Object.values(by_area).reduce((a, b) => a + b, 0)
+    return { total, by_area, period: IRIS_PERIOD, radius_m: 100 }
+  } catch (err) {
+    console.error('IRIS open data failed', err)
+    return null
+  }
+}
+
 const SYSTEM = `You draft formal petitions from neighbours to Barcelona City Council, filed under Organic Law 4/2001 on the right of petition.
 
 A petition names who is asking, how to reach them, what is asked and to whom. Address it to the district that governs the spot (Districte de l'Eixample for the Eixample). The letter is in Catalan, formal and plain, one page: who the petitioners are (residents who added their voices through Quorum), the problem at the place as the neighbours describe it, the specific measures asked, and a closing that asks for acknowledgement within 10 days and an answer within 3 months, as the law sets. Use the evidence counts exactly as given. Quote or paraphrase what neighbours said; invent no facts, figures, incidents or names.
+
+When city records are given, cite them in the letter as the City Council's own IRIS records for the period stated, within about 100 m, naming the areas that bear on the request. They show the place has a history with the city; they are past requests of many kinds, so never present them as reports about this exact problem.
 
 The title, summary and asks are in English for the app.`
 
@@ -56,13 +88,20 @@ Deno.serve(async (req) => {
       .map((t) => `- ${t}`)
       .join('\n')
 
+    const city = await cityRecords(spot.lat, spot.lng)
+    const cityText = city
+      ? `City records (IRIS open data, requests closed ${city.period}, within about ${city.radius_m} m): ${city.total} in total. By area: ${Object.entries(city.by_area).sort((a, b) => b[1] - a[1]).map(([a, n]) => `${a} ${n}`).join('; ')}.`
+      : 'City records: unavailable.'
+
     const prompt = `Spot: ${spot.title}
 Category: ${spot.category}
 Location: ${spot.lat}, ${spot.lng} (Barcelona)
 Voices: ${reports.length} in total (${evidence.voice} voice notes, ${evidence.photo} photos, ${evidence.text} text notes)
 
 What neighbours said:
-${voices || '(no written notes; photos and voice notes only)'}`
+${voices || '(no written notes; photos and voice notes only)'}
+
+${cityText}`
 
     const client = new Anthropic() // reads ANTHROPIC_API_KEY
     const response = await client.beta.messages.parse({
@@ -89,7 +128,7 @@ ${voices || '(no written notes; photos and voice notes only)'}`
         summary: draft.summary,
         asks: draft.asks,
         letter: draft.letter,
-        evidence,
+        evidence: city ? { ...evidence, city } : evidence,
       })
       .select()
       .single()

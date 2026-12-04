@@ -62,6 +62,11 @@ export function ProposalView({ spot }: { spot: Spot }) {
       <span className="muted">
         Evidence: {ev.voice ?? 0} voice notes · {ev.photo ?? 0} photos · {ev.text ?? 0} text notes
       </span>
+      {ev.city && (
+        <span className="muted">
+          City records: {ev.city.total} requests to the council within {ev.city.radius_m} m, {ev.city.period}
+        </span>
+      )}
       {proposal.letter && (
         <>
           <button className="link" onClick={() => setShowLetter(!showLetter)}>
