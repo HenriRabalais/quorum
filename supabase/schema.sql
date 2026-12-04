@@ -1,0 +1,158 @@
+-- Groundswell schema, following the data model in the team hub.
+-- Paste into Supabase → SQL Editor → Run. Safe to run again.
+-- Prototype rules: anyone with the app can read everything and add reports.
+
+create extension if not exists pgcrypto;
+
+-- Neighbours. No accounts or passwords: a DNI/NIE passes a format check in the app and only its hash is kept.
+create table if not exists citizens (
+  id uuid primary key default gen_random_uuid(),
+  dni_hash text unique not null,
+  display_name text not null,
+  created_at timestamptz not null default now()
+);
+
+-- A place people want changed. Reports within radius_m of it join it instead of making a duplicate.
+create table if not exists spots (
+  id uuid primary key default gen_random_uuid(),
+  title text not null,
+  category text not null check (category in ('crossing','bike_lane','lighting','litter','vandalism','fallen_tree','repair','other')),
+  lat double precision not null,
+  lng double precision not null,
+  radius_m int not null default 30,
+  threshold int not null default 25,
+  status text not null default 'open' check (status in ('open','drafting','sent','seen','scheduled','fixed')),
+  created_at timestamptz not null default now()
+);
+
+-- One voice on a spot: a photo, a voice note or a text note.
+create table if not exists reports (
+  id uuid primary key default gen_random_uuid(),
+  spot_id uuid not null references spots(id) on delete cascade,
+  author_id uuid references citizens(id) on delete set null,
+  kind text not null check (kind in ('photo','voice','text')),
+  media_url text,     -- photo or voice file in the report-media bucket
+  transcript text,    -- voice notes, filled by transcription
+  text text,          -- text notes, or a caption on a photo
+  lat double precision not null,
+  lng double precision not null,
+  category text not null,
+  created_at timestamptz not null default now()
+);
+
+-- The AI-drafted proposal for a spot that hit its threshold.
+create table if not exists proposals (
+  id uuid primary key default gen_random_uuid(),
+  spot_id uuid not null references spots(id) on delete cascade,
+  department text,
+  title text not null,
+  summary text not null,
+  asks text[] not null default '{}',
+  evidence jsonb not null default '{}'::jsonb,  -- {"voice": n, "photo": n, "text": n}
+  status text not null default 'draft' check (status in ('draft','sent')),
+  sent_at timestamptz,
+  created_at timestamptz not null default now()
+);
+
+create index if not exists reports_spot_idx on reports(spot_id);
+
+-- Spots with their counts: read the map and feed from this.
+create or replace view spots_with_counts with (security_invoker = true) as
+  select s.*,
+    count(r.id)::int as report_count,
+    count(r.id) filter (where r.kind = 'voice')::int as voice_count,
+    count(r.id) filter (where r.kind = 'photo')::int as photo_count,
+    count(r.id) filter (where r.kind = 'text')::int  as text_count,
+    max(r.created_at) as last_report_at
+  from spots s left join reports r on r.spot_id = s.id
+  group by s.id;
+
+-- Distance in metres between two points.
+create or replace function distance_m(lat1 float8, lng1 float8, lat2 float8, lng2 float8)
+returns float8 language sql immutable as $$
+  select 6371000 * 2 * asin(sqrt(
+    power(sin(radians(lat2 - lat1) / 2), 2) +
+    cos(radians(lat1)) * cos(radians(lat2)) * power(sin(radians(lng2 - lng1) / 2), 2)))
+$$;
+
+-- Spots near a point, nearest first: use before capture to offer "join this spot".
+create or replace function nearby_spots(p_lat float8, p_lng float8, p_within_m float8 default 30)
+returns setof spots_with_counts language sql stable as $$
+  select * from spots_with_counts
+  where distance_m(lat, lng, p_lat, p_lng) <= greatest(p_within_m, radius_m)
+  order by distance_m(lat, lng, p_lat, p_lng)
+$$;
+
+-- Add a report: joins the nearest spot of the same category within its radius, or starts a new spot.
+-- Returns the report row. Pass p_spot_id to join a specific spot.
+create or replace function add_report(
+  p_kind text, p_lat float8, p_lng float8, p_category text,
+  p_text text default null, p_media_url text default null, p_transcript text default null,
+  p_author_id uuid default null, p_spot_id uuid default null, p_title text default null
+) returns reports language plpgsql as $$
+declare
+  v_spot uuid := p_spot_id;
+  v_report reports;
+begin
+  if v_spot is null then
+    select id into v_spot from spots
+      where category = p_category and distance_m(lat, lng, p_lat, p_lng) <= radius_m
+      order by distance_m(lat, lng, p_lat, p_lng) limit 1;
+  end if;
+  if v_spot is null then
+    insert into spots (title, category, lat, lng)
+      values (coalesce(p_title, left(coalesce(p_text, p_transcript, 'New spot'), 60)), p_category, p_lat, p_lng)
+      returning id into v_spot;
+  end if;
+  insert into reports (spot_id, author_id, kind, media_url, transcript, text, lat, lng, category)
+    values (v_spot, p_author_id, p_kind, p_media_url, p_transcript, p_text, p_lat, p_lng, p_category)
+    returning * into v_report;
+  return v_report;
+end $$;
+
+-- When a spot reaches its threshold it moves to drafting, which is the cue to draft the proposal.
+create or replace function mark_spot_drafting() returns trigger language plpgsql as $$
+begin
+  update spots set status = 'drafting'
+    where id = new.spot_id and status = 'open'
+      and (select count(*) from reports where spot_id = new.spot_id) >= threshold;
+  return new;
+end $$;
+
+drop trigger if exists reports_threshold on reports;
+create trigger reports_threshold after insert on reports
+  for each row execute function mark_spot_drafting();
+
+-- Row-level security: open for the prototype.
+alter table citizens  enable row level security;
+alter table spots     enable row level security;
+alter table reports   enable row level security;
+alter table proposals enable row level security;
+
+do $$
+declare t text;
+begin
+  foreach t in array array['citizens','spots','reports','proposals'] loop
+    execute format('drop policy if exists "prototype read" on %I', t);
+    execute format('drop policy if exists "prototype write" on %I', t);
+    execute format('drop policy if exists "prototype update" on %I', t);
+    execute format('create policy "prototype read" on %I for select using (true)', t);
+    execute format('create policy "prototype write" on %I for insert with check (true)', t);
+    execute format('create policy "prototype update" on %I for update using (true)', t);
+  end loop;
+end $$;
+
+-- Photos and voice notes: a public bucket the app can upload to.
+insert into storage.buckets (id, name, public)
+  values ('report-media', 'report-media', true)
+  on conflict (id) do nothing;
+
+drop policy if exists "upload report media" on storage.objects;
+drop policy if exists "read report media"   on storage.objects;
+create policy "upload report media" on storage.objects for insert with check (bucket_id = 'report-media');
+create policy "read report media"   on storage.objects for select using (bucket_id = 'report-media');
+
+-- Live updates so the progress ring ticks from 24 to 25 on every screen.
+do $$ begin
+  alter publication supabase_realtime add table spots, reports, proposals;
+exception when duplicate_object then null; end $$;
