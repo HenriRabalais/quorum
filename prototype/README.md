@@ -9,14 +9,18 @@ From the repo root: `python3 -m http.server 8000 --directory prototype`, then op
 http://localhost:8000/App.dc.html. Opening the file straight from disk may not work, because
 some browsers block its scripts.
 
-`App.dc.html` is the latest version: the light map home, with Map, Following and You.
-The other files are single screens and the earlier version (`Main.dc.html` and the screens it links to).
+Open `App.dc.html` (or `FixSee.dc.html`) to play the whole flow. Each other file starts the same app at one step:
 
-## The map home (App.dc.html)
+| Story | Steps |
+|---|---|
+| Fix: full bins | `FixSee` sees an issue (Nick's video), `FixMap` opens Quorum, `FixChoose` fix or change, `FixCamera` takes a photo (screen recording), `FixNote` adds a note, `FixSent` sent |
+| Vote: a bench | `VoteSee` sees a spot (Nick's video), `VoteIssue` opens the issue, `VoteIn` adds their voice, which tips it to a petition at 25 |
+| Tabs | `Following`, `You` |
 
-- Each pin is an issue. Its ring fills towards the next step: a petition at 25 neighbours, the
-  neighbourhood council at 450, the council agenda at 1,300 and a public hearing at 2,600. The step
+The map moves like Google Maps: drag with one finger, pinch with two, double-tap or scroll to zoom.
+
+- Each pin's ring fills towards the next step: a petition at 25, the neighbourhood council at 450, the
+  district plenary agenda at 1,300 and a public hearing at 2,600 (`docs/civic-routes.md`). The step
   colours are pastel placeholders until the brand colours are set.
-- The drawer shows the change most neighbours want. Swipe it up for every issue nearby, sorted by
-  most popular or most recent.
-- The photos in `photos/` are placeholders from Wikimedia Commons; credits are in `photos/CREDITS.txt`.
+- The videos in `media/` and the bins and planter stills were shot in the Eixample. The other photos
+  are placeholders; credits and the map's OpenStreetMap attribution are in `photos/CREDITS.txt`.
