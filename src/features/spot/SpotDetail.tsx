@@ -1,7 +1,7 @@
 // Owner: Alexis. A spot's page, in Valky's issue design (prototype/App.dc.html): photo, the steps towards a
 // hearing, what neighbours said, and the back-this button pinned at the bottom.
 import { useEffect, useState } from 'react'
-import { getSpot, listReports, onChanges } from '../../lib/api'
+import { addReport, getSpot, listReports, onChanges } from '../../lib/api'
 import type { Report, Spot } from '../../lib/types'
 import { CATEGORY_PHOTO, CITY_DAYS, STEPS, isFix } from '../../lib/steps'
 import { Capture } from './Capture'
@@ -147,8 +147,17 @@ export function SpotDetail({ id, authorId, onBack }: { id: string; authorId?: st
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B7A53" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg>
               You're in. We'll tell you when it moves.
             </div>
+          ) : null}
+          {joined ? (
+            <button className="link accent add-more" onClick={() => setAdding(true)}>Add a photo or note</button>
           ) : (
-            <button className="back-btn" onClick={() => setAdding(true)}>
+            <button
+              className="back-btn"
+              onClick={() => {
+                setJoined(true)
+                addReport({ kind: 'text', lat: spot.lat, lng: spot.lng, category: spot.category, authorId, spotId: spot.id }).catch(() => setJoined(false))
+              }}
+            >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="2.8" strokeLinecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
               {isFix(spot.category) ? "Me too, I've seen it" : 'Me too, back this'}
             </button>

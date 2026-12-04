@@ -75,7 +75,7 @@ function QuietMap({ spots, onOpen }: { spots: Spot[]; onOpen: (id: string) => vo
 type Filter = 'all' | 'fix' | 'change'
 type Sort = 'popular' | 'recent'
 
-export function MapView({ spots, onOpen }: { spots: Spot[]; onOpen: (id: string) => void }) {
+export function MapView({ spots, onOpen, onReport }: { spots: Spot[]; onOpen: (id: string) => void; onReport?: () => void }) {
   const [filter, setFilter] = useState<Filter>('all')
   const [sort, setSort] = useState<Sort>('popular')
   const [showAll, setShowAll] = useState(false)
@@ -101,6 +101,7 @@ export function MapView({ spots, onOpen }: { spots: Spot[]; onOpen: (id: string)
     <div className="stack">
       <div className="map-wrap">
         <QuietMap spots={shown} onOpen={onOpen} />
+        {onReport && <button className="report-fab" onClick={onReport}>+ Report something</button>}
         <div className="map-overlay">
           <div className="search-pill">🔍 Dreta de l'Eixample</div>
           <div className="row chips">

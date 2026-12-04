@@ -6,12 +6,14 @@ import { SignIn } from './features/auth/SignIn'
 import { MapView } from './features/map/MapView'
 import { SpotDetail } from './features/spot/SpotDetail'
 import { About } from './features/about/About'
+import { NewReport } from './features/report/NewReport'
 
 export default function App() {
   const [citizen, setCitizen] = useState<Citizen | null>(currentCitizen())
   const [spots, setSpots] = useState<Spot[]>([])
   const [openId, setOpenId] = useState<string | null>(null)
   const [showAbout, setShowAbout] = useState(false)
+  const [reporting, setReporting] = useState(false)
 
   useEffect(() => {
     const load = () => listSpots().then(setSpots)
@@ -32,10 +34,19 @@ export default function App() {
         <About onBack={() => setShowAbout(false)} />
       ) : !citizen ? (
         <SignIn onDone={setCitizen} />
+      ) : reporting ? (
+        <NewReport
+          authorId={citizen.id}
+          onBack={() => setReporting(false)}
+          onDone={(id) => {
+            setReporting(false)
+            setOpenId(id)
+          }}
+        />
       ) : openId ? (
         <SpotDetail id={openId} authorId={citizen.id} onBack={() => setOpenId(null)} />
       ) : (
-        <MapView spots={spots} onOpen={setOpenId} />
+        <MapView spots={spots} onOpen={setOpenId} onReport={() => setReporting(true)} />
       )}
     </main>
   )

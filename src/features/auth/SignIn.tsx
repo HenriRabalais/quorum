@@ -24,6 +24,7 @@ export function SignIn({ onDone }: { onDone: (c: Citizen) => void }) {
 
   return (
     <form className="card stack" onSubmit={submit}>
+      <p className="tagline">Building a better city, together.</p>
       <h2>Join as a neighbour</h2>
       <p className="muted">We check your DNI or NIE and keep only a scrambled copy of it.</p>
       {dni === TEST_DNI && <p className="muted small">Filled in with a test identity for the demo. Tap Continue.</p>}
