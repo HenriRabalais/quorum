@@ -72,3 +72,38 @@ img { max-width: 100%; border-radius: 10px; }
 .faces { display: inline-flex; }
 .faces i { width: 26px; height: 26px; border-radius: 50%; background: #C4CAD2; border: 2px solid #fff; margin-left: -8px; }
 .faces i:first-child { margin-left: 0; }
+
+/* Issue page (Valky's redesign) */
+.issue { position: relative; margin: 0 -16px -16px; background: #fff; min-height: 100vh; padding-bottom: 120px; }
+.issue-hero { position: relative; height: 300px; background: #ECEFF3 center / cover no-repeat; }
+.issue-hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 64px; background: linear-gradient(180deg, rgba(255,255,255,0), #fff); }
+.round-btn { position: absolute; top: 16px; left: 16px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 22px; background: #fff; box-shadow: 0 2px 8px rgba(15,17,20,.10); display: grid; place-items: center; z-index: 1; }
+.photo-count { position: absolute; top: 22px; right: 16px; height: 32px; padding: 0 12px; border-radius: 16px; background: #fff; box-shadow: 0 2px 8px rgba(15,17,20,.10); font-size: 13px; font-weight: 500; display: flex; align-items: center; z-index: 1; }
+.issue-body { padding: 4px 20px 0; display: flex; flex-direction: column; gap: 20px; }
+.issue-title { font-size: 28px; line-height: 1.15; text-wrap: balance; }
+.city-time { margin-top: 4px; font-size: 13px; line-height: 1.45; color: var(--muted); display: flex; gap: 8px; align-items: flex-start; }
+.city-time svg { flex: none; margin-top: 1px; }
+.city-time strong { color: var(--ink); font-weight: 600; }
+.panel { background: #F6F7F9; border-radius: 20px; }
+.issue .card { background: #F6F7F9; border-radius: 20px; padding: 16px; }
+.steps { padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+.steps-head { align-items: baseline; }
+.steps-n { font-weight: 600; font-size: 32px; line-height: 1; font-variant-numeric: tabular-nums; }
+.steps-togo { font-size: 13px; font-weight: 500; text-align: right; }
+.steps-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.step { display: flex; flex-direction: column; gap: 6px; }
+.step-at { font-size: 13px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; margin-top: 2px; }
+.step-at.on { color: var(--ink); }
+.step-name { font-size: 11px; line-height: 1.3; color: var(--muted); margin-top: -5px; }
+.said { overflow: hidden; }
+.said-head { width: 100%; border: 0; border-radius: 0; background: transparent; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; text-align: left; }
+.said-label { width: 100%; gap: 8px; font-size: 13px; }
+.grow { flex: 1; }
+.said-text { font-size: 14px; line-height: 1.5; }
+.said-text.clamp { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.said-list { padding: 0 16px 14px; display: flex; flex-direction: column; gap: 10px; }
+.said-item { display: flex; gap: 12px; align-items: baseline; font-size: 14px; line-height: 1.45; }
+.said-kind { flex: none; width: 40px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.back-it { position: fixed; left: 0; right: 0; bottom: 0; padding: 24px 20px 30px; background: linear-gradient(180deg, rgba(255,255,255,0), #fff 32%); z-index: 700; max-width: 480px; margin: 0 auto; box-sizing: border-box; }
+.back-btn { width: 100%; height: 56px; border: 0; border-radius: 28px; background: var(--ink); color: #fff; font-weight: 600; font-size: 16px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.back-btn.joined { background: #E5F5EC; color: var(--ink); font-size: 15px; }

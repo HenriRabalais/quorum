@@ -1,18 +1,20 @@
-// Owner: Alexis. A spot's voices and the button to add yours, in the design from prototype/App.dc.html.
+// Owner: Alexis. A spot's page, in Valky's issue design (prototype/App.dc.html): photo, the steps towards a
+// hearing, what neighbours said, and the back-this button pinned at the bottom.
 import { useEffect, useState } from 'react'
 import { getSpot, listReports, onChanges } from '../../lib/api'
 import type { Report, Spot } from '../../lib/types'
-import { CATEGORY_LABELS } from '../../lib/types'
-import { CATEGORY_EMOJI, CATEGORY_PHOTO, isFix, progress } from '../../lib/steps'
+import { CATEGORY_PHOTO, CITY_DAYS, STEPS, isFix } from '../../lib/steps'
 import { Capture } from './Capture'
 import { ProposalView } from '../proposal/ProposalView'
 
-const KIND_LABEL = { photo: '📷 Photo', voice: '🎙️ Voice note', text: '✍️ Note' }
+const KIND_LABEL = { photo: 'Photo', voice: 'Voice', text: 'Note' }
 
 export function SpotDetail({ id, authorId, onBack }: { id: string; authorId?: string; onBack: () => void }) {
   const [spot, setSpot] = useState<Spot | null>(null)
   const [reports, setReports] = useState<Report[]>([])
   const [adding, setAdding] = useState(false)
+  const [joined, setJoined] = useState(false)
+  const [open, setOpen] = useState(false)
 
   useEffect(() => {
     const load = () => {
@@ -25,64 +27,119 @@ export function SpotDetail({ id, authorId, onBack }: { id: string; authorId?: st
 
   if (!spot) return <p className="muted">Loading…</p>
 
-  const p = progress(spot)
-  const latestPhoto = reports.find((r) => r.kind === 'photo' && r.media_url)?.media_url
-  const left = Math.max(spot.threshold - spot.report_count, 0)
+  const n = spot.report_count
+  const photos = reports.filter((r) => r.kind === 'photo' && r.media_url)
+  const next = STEPS.find((s) => n < s.at) ?? STEPS[STEPS.length - 1]
+  const toGo = next.at - n
+  const city = isFix(spot.category) ? CITY_DAYS[spot.category] : undefined
+  const said = reports.map((r) => r.transcript ?? r.text).filter(Boolean) as string[]
+  const headline = said[0]
 
   return (
-    <div className="stack">
-      <div className="hero">
-        <img src={latestPhoto ?? CATEGORY_PHOTO[spot.category]} alt="" />
-        <button className="hero-back" onClick={onBack} aria-label="Back to the map">‹</button>
-        <div className="row hero-chips">
-          <span className="tag">
-            {CATEGORY_EMOJI[spot.category]} {CATEGORY_LABELS[spot.category]}
-          </span>
-          <span className={`tag ${isFix(spot.category) ? 'tag-fix' : 'tag-change'}`}>{isFix(spot.category) ? 'Fix' : 'Change'}</span>
+    <div className="issue">
+      <div className="issue-hero" style={{ backgroundImage: `url(${photos[0]?.media_url ?? CATEGORY_PHOTO[spot.category]})` }}>
+        <button className="round-btn" onClick={onBack} aria-label="Back to the map">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F1114" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg>
+        </button>
+        {photos.length > 0 && <span className="photo-count">{photos.length} photo{photos.length === 1 ? '' : 's'}</span>}
+      </div>
+
+      <div className="issue-body">
+        <div className="stack-tight">
+          <h1 className="issue-title">{spot.title}</h1>
+          <p className="muted">Dreta de l'Eixample</p>
+          {city && (
+            <p className="city-time">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5F6673" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2.5 2M9 2h6" /></svg>
+              <span>
+                The city typically closes {city.what} in the Eixample within <strong>{city.days} days</strong>. Source: IRIS open
+                data, 2025.
+              </span>
+            </p>
+          )}
         </div>
+
+        <section className="panel steps" aria-label="Progress">
+          <div className="row between steps-head">
+            <span>
+              <span className="steps-n">{n}</span>
+              <span className="muted">/{next.at.toLocaleString('en')}</span>
+            </span>
+            <span className="steps-togo">{toGo > 0 ? `${toGo.toLocaleString('en')} more for ${next.name}` : `Ready for ${next.name}`}</span>
+          </div>
+          <div className="steps-grid">
+            {STEPS.map((s, i) => {
+              const prev = i === 0 ? 0 : STEPS[i - 1].at
+              const pct = Math.max(0, Math.min(100, Math.round(((n - prev) / (s.at - prev)) * 100)))
+              return (
+                <div key={s.at} className="step">
+                  <span className="bar big"><span style={{ width: `${pct}%`, background: s.color }} /></span>
+                  <span className={`step-at ${pct >= 100 || s === next ? 'on' : ''}`}>{s.at.toLocaleString('en')}</span>
+                  <span className="step-name">{s.label}</span>
+                </div>
+              )
+            })}
+          </div>
+          <p className="muted small">{next.note}</p>
+        </section>
+
+        <ProposalView spot={spot} />
+
+        {headline && (
+          <section className="panel said" aria-label="What neighbours said">
+            <button className="said-head" aria-expanded={open} onClick={() => setOpen(!open)}>
+              <span className="row said-label">
+                <strong>What neighbours said</strong>
+                <span className="muted small grow">{reports.length} report{reports.length === 1 ? '' : 's'}</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5F6673" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" style={{ transform: `rotate(${open ? 180 : 0}deg)`, transition: 'transform .2s' }} aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              </span>
+              <span className={open ? 'said-text' : 'said-text clamp'}>{headline}</span>
+            </button>
+            {open && (
+              <div className="said-list">
+                <span className="muted small">From the original reports</span>
+                {reports.map((r) => (
+                  <div key={r.id} className="said-item">
+                    <span className="said-kind">{KIND_LABEL[r.kind]}</span>
+                    <span className="stack-tight grow">
+                      {(r.transcript ?? r.text) && <span>{r.transcript ?? r.text}</span>}
+                      {r.kind === 'photo' && r.media_url && <img src={r.media_url} alt={r.text ?? ''} />}
+                      {r.kind === 'voice' && r.media_url && <audio controls src={r.media_url} />}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </section>
+        )}
+
+        {adding && (
+          <Capture
+            spot={spot}
+            authorId={authorId}
+            onDone={() => {
+              setAdding(false)
+              setJoined(true)
+            }}
+          />
+        )}
       </div>
 
-      <div>
-        <h2 className="spot-title">{spot.title}</h2>
-        <span className="muted">Dreta de l'Eixample</span>
-      </div>
-
-      <div className="row">
-        <span className="faces" aria-hidden="true">
-          <i /><i /><i />
-        </span>
-        <strong>
-          {spot.report_count} neighbour{spot.report_count === 1 ? '' : 's'} added their voice
-        </strong>
-      </div>
-
-      <div className="stack-tight">
-        <span className="bar big">
-          <span style={{ width: `${p.pct}%`, background: p.color }} />
-        </span>
-        <span className="muted small">
-          {p.label}
-          {spot.status === 'open' && left > 0 ? ` · ${left} more sends it to the city` : ''}
-        </span>
-      </div>
-
-      {adding ? (
-        <Capture spot={spot} authorId={authorId} onDone={() => setAdding(false)} />
-      ) : (
-        <button className="primary big" onClick={() => setAdding(true)}>+ Me too</button>
+      {!adding && (
+        <div className="back-it">
+          {joined ? (
+            <div className="back-btn joined" role="status">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B7A53" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg>
+              You're in. We'll tell you when it moves.
+            </div>
+          ) : (
+            <button className="back-btn" onClick={() => setAdding(true)}>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="2.8" strokeLinecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+              Me too, back this
+            </button>
+          )}
+        </div>
       )}
-
-      <ProposalView spot={spot} />
-
-      <h3 className="section-label">What neighbours said</h3>
-      {reports.map((r) => (
-        <div key={r.id} className="card stack-tight">
-          <span className="muted small">{KIND_LABEL[r.kind]}</span>
-          {(r.transcript ?? r.text) && <p>{r.transcript ?? r.text}</p>}
-          {r.kind === 'photo' && r.media_url && <img src={r.media_url} alt={r.text ?? ''} />}
-          {r.kind === 'voice' && r.media_url && <audio controls src={r.media_url} />}
-        </div>
-      ))}
     </div>
   )
 }

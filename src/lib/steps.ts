@@ -4,11 +4,25 @@
 import type { Category, Spot } from './types'
 
 export const STEPS = [
-  { at: 25, name: 'a petition', color: '#F4A6B8' },
-  { at: 450, name: 'the neighbourhood council', color: '#F6C76B' },
-  { at: 1300, name: 'the council agenda', color: '#8FD3B0' },
-  { at: 2600, name: 'a public hearing', color: '#9DB8F5' },
+  { at: 25, name: 'a petition', label: 'Petition', color: '#F4A6B8',
+    note: 'At 25 it becomes a formal petition to the Eixample District, signed by name. The district has 3 months to answer.' },
+  { at: 450, name: 'the neighbourhood council', label: 'Council', color: '#F6C76B',
+    note: 'At 450, residents can call a neighbourhood council session on it, which the district has to hold within 30 days. Signatures count from people registered in Barcelona, collected on decidim.barcelona.' },
+  { at: 1300, name: 'the council agenda', label: 'Plenary', color: '#8FD3B0',
+    note: 'At 1,300 it goes on the agenda of the next district plenary session. Signatures count from people registered in the Eixample, collected on decidim.barcelona.' },
+  { at: 2600, name: 'a public hearing', label: 'Hearing', color: '#9DB8F5',
+    note: 'At 2,600 the district has to hold a public hearing on it within 30 days. Signatures count from people registered in the Eixample, collected on decidim.barcelona.' },
 ]
+
+// How long the city typically takes to close a request of this kind in the Eixample: the median days from
+// opening to closing in the city's IRIS open data for 2025 (Eixample incidents, computed 2026-12-04).
+export const CITY_DAYS: Partial<Record<Category, { days: number; what: string }>> = {
+  lighting: { days: 2, what: 'street-lighting requests' },
+  litter: { days: 3, what: 'street-cleaning requests' },
+  vandalism: { days: 4, what: 'graffiti requests' },
+  fallen_tree: { days: 3, what: 'tree requests' },
+  repair: { days: 2, what: 'road repair requests' },
+}
 export const FIXED_COLOR = '#0B7A53'
 
 // Where a spot stands: the next step, how far along it is, and a line to show.
@@ -31,5 +45,5 @@ export const CATEGORY_EMOJI: Record<Category, string> = {
 // Placeholder photos by category, from Wikimedia Commons (credits in public/photos/CREDITS.txt).
 export const CATEGORY_PHOTO: Record<Category, string> = {
   crossing: '/photos/pas.jpg', bike_lane: '/photos/vorera.jpg', lighting: '/photos/fanal.jpg', litter: '/photos/cont.jpg',
-  vandalism: '/photos/banc.jpg', fallen_tree: '/photos/arbres.jpg', repair: '/photos/sot.jpg', other: '/photos/aigua.jpg',
+  vandalism: '/photos/banc.jpg', fallen_tree: '/photos/arbres.jpg', repair: '/photos/sot-hero.jpg', other: '/photos/aigua.jpg',
 }
