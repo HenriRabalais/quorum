@@ -193,3 +193,4 @@ img { max-width: 100%; border-radius: 10px; }
 .retake { background: #FFFFFF; color: #0F1114; }
 .retake input { display: none; }
 .use-photo { background: #0B7A53; color: #FFFFFF; }
+.nav-chip { flex: none; height: 32px; padding: 0 12px 0 10px; border-radius: 16px; border: 1px solid rgba(15,17,20,.1); background: #FFFFFF; color: #4C8DFF; font-size: 13px; font-weight: 600; white-space: nowrap; display: flex; align-items: center; gap: 6px; text-decoration: none; box-sizing: border-box; }

@@ -49,7 +49,19 @@ export function SpotDetail({ id, authorId, onBack }: { id: string; authorId?: st
       <div className="issue-body">
         <div className="stack-tight">
           <h1 className="issue-title">{spot.title}</h1>
-          <p className="muted">Dreta de l'Eixample</p>
+          <div className="row between" style={{ gap: 12 }}>
+            <p className="muted-15" style={{ minWidth: 0 }}>Dreta de l'Eixample</p>
+            <a
+              className="nav-chip press"
+              aria-label={`Walking directions to ${spot.title}`}
+              href={`https://www.google.com/maps/dir/?api=1&destination=${spot.lat},${spot.lng}&travelmode=walking`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="#4C8DFF" aria-hidden="true"><path d="M21 3 3 10.5l7.5 3 3 7.5z" /></svg>
+              Navigate
+            </a>
+          </div>
           {city && (
             <p className="city-time">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5F6673" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2.5 2M9 2h6" /></svg>
