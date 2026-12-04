@@ -18,6 +18,9 @@ button:focus-visible,textarea:focus-visible{outline:3px solid #2563EB;outline-of
 .q-scroll{scrollbar-width:none}.q-scroll::-webkit-scrollbar{display:none}
 @keyframes qUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes qSheet{from{transform:translateY(100%)}to{transform:none}}
+@keyframes qSpin{to{transform:rotate(360deg)}}
+@keyframes qTick{0%{transform:translateY(60%);opacity:0}100%{transform:none;opacity:1}}
+.q-tick{animation:qTick .4s cubic-bezier(.23,1,.32,1) both}
 @keyframes qFade{from{opacity:0}to{opacity:1}}
 @keyframes qOpen{from{opacity:0;transform:scale(.88);border-radius:40px}to{opacity:1;transform:none;border-radius:0}}
 .q-open{animation:qOpen .5s cubic-bezier(.23,1,.32,1) both;overflow:hidden}
@@ -260,6 +263,62 @@ button:focus-visible,textarea:focus-visible{outline:3px solid #2563EB;outline-of
 </div>
 </sc-if>
 
+<!-- ================= 25 REACHED: AI DRAFTS AND FILES THE PETITION ================= -->
+<sc-if value="{{ isPetition }}">
+<div style="position: absolute; inset: 0; background: #F6F7F9; display: flex; flex-direction: column; padding: 72px 20px 34px; box-sizing: border-box; gap: 24px">
+  <div style="display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; align-items: baseline; gap: 2px">
+      <span aria-live="polite" class="{{ pCountCls }}" style="font-weight: 600; font-size: 28px; line-height: 1; font-variant-numeric: tabular-nums; display: inline-block">{{ pCount }}</span>
+      <span style="font-size: 15px; color: #5F6673">/25</span>
+      <span style="flex: 1"></span>
+      <span style="font-size: 13px; font-weight: 600">{{ pHead }}</span>
+    </div>
+    <span style="height: 6px; border-radius: 3px; background: #E6E9ED; display: block; overflow: hidden"><span style="display: block; height: 6px; width: 100%; border-radius: 3px; background: #F4A6B8; transform-origin: 0 50%; transform: scaleX({{pBar}}); transition: transform .6s cubic-bezier(.23,1,.32,1)"></span></span>
+  </div>
+
+  <sc-if value="{{ p2 }}">
+  <article class="q-up" aria-label="The petition" style="position: relative; background: #FFFFFF; border-radius: 20px; box-shadow: 0 4px 16px rgba(15,17,20,.06); padding: 24px 20px; display: flex; flex-direction: column; gap: 16px; overflow: hidden">
+    <span style="font-size: 13px; color: #5F6673">Petition to the Eixample District</span>
+    <sc-if value="{{ p3 }}"><h2 class="q-up" style="margin: 0; font-weight: 600; font-size: 20px; line-height: 1.25; text-wrap: balance">Put a bench by the planters on Passeig de Sant Joan, 98</h2></sc-if>
+    <sc-if value="{{ p4 }}"><p class="q-up" style="margin: 0; font-size: 15px; line-height: 1.5; text-wrap: pretty">Older neighbours walk this stretch every day and there is nowhere to sit. We ask the district to place a bench beside the planters, in the shade of the trees.</p></sc-if>
+    <sc-if value="{{ p5 }}">
+      <div class="q-up" style="display: flex; flex-direction: column">
+        <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; font-size: 13px"><span style="color: #5F6673">Evidence</span><span>24 photos, 25 voices, 3 languages</span></div>
+        <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; font-size: 13px"><span style="color: #5F6673">Under</span><span>Right of petition, Law 4/2001</span></div>
+      </div>
+    </sc-if>
+    <sc-if value="{{ p6 }}">
+      <div class="q-up" style="display: flex; align-items: center; gap: 10px">
+        <span aria-hidden="true" style="display: flex">
+          <sc-for list="{{ pSigners }}" as="g" hint-placeholder-count="6"><span class="q-pop" style="width: 28px; height: 28px; border-radius: 14px; background: #ECEFF3; border: 2px solid #FFFFFF; margin-left: {{g.ml}}px; display: grid; place-items: center; font-size: 11px; font-weight: 600; color: #5F6673; animation-delay: {{g.d}}">{{ g.i }}</span></sc-for>
+        </span>
+        <span style="font-size: 13px; color: #5F6673">Signed by 25 neighbours, by name</span>
+      </div>
+    </sc-if>
+    <sc-if value="{{ p8 }}">
+      <span class="q-pop" style="position: absolute; right: 20px; top: 20px; height: 28px; padding: 0 12px; border-radius: 14px; background: #E5F5EC; color: #0B7A53; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0B7A53" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>
+        Filed
+      </span>
+    </sc-if>
+  </article>
+  </sc-if>
+  <span style="flex: 1"></span>
+
+  <div style="display: flex; flex-direction: column; gap: 16px">
+    <div role="status" style="display: flex; align-items: center; gap: 10px; min-height: 20px">
+      <sc-if value="{{ pWorking }}"><span aria-hidden="true" style="width: 16px; height: 16px; border-radius: 8px; border: 2px solid #E6E9ED; border-top-color: #6D3FE0; animation: qSpin .8s linear infinite; flex: none"></span></sc-if>
+      <sc-if value="{{ p8 }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B7A53" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></sc-if>
+      <span style="font-size: 15px; line-height: 1.4; text-wrap: pretty">{{ pStatus }}</span>
+    </div>
+    <sc-if value="{{ p8 }}"><p class="q-up" style="margin: -8px 0 0 26px; font-size: 13px; line-height: 1.45; color: #5F6673; text-wrap: pretty">Ref. <span style="white-space: nowrap">EIX-2026-0412</span>. The district has 3 months to answer.</p></sc-if>
+    <sc-if value="{{ p8 }}">
+      <button onClick="{{ pDone }}" class="q-press q-up" style="height: 56px; border: 0; border-radius: 28px; background: #0F1114; color: #FFFFFF; font-weight: 600; font-size: 15px; white-space: nowrap">See the petition's progress</button>
+    </sc-if>
+  </div>
+</div>
+</sc-if>
+
 <!-- ================= OPENS THE ISSUE, ADDS THEIR VOICE ================= -->
 <sc-if value="{{ isIssue }}">
 <div style="position: absolute; inset: 0; background: #FFFFFF">
@@ -443,7 +502,7 @@ button:focus-visible,textarea:focus-visible{outline:3px solid #2563EB;outline-of
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"startScreen":{"editor":"enum","default":"see-bins","options":["see-bins","map","map-works","choose","camera","review","note","sent","see-bench","issue","issue-in","follow","you","you-delete"]},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"startScreen":{"editor":"enum","default":"see-bins","options":["see-bins","map","map-works","choose","camera","review","note","sent","see-bench","issue","petition","issue-in","follow","you","you-delete"]},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
   componentWillUnmount() { this.clear(); }
   clear() { (this._t || []).forEach((t) => clearTimeout(t)); this._t = []; this._armed = null; }
@@ -555,6 +614,11 @@ class Component extends DCLogic {
       });
     });
   }
+  // The 25th voice: the count ticks over, the AI drafts the petition line by line, signs it and files it.
+  playPetition(loop) {
+    [600, 1400, 1900, 2500, 3100, 3800, 4800, 5800].forEach((ms, i) => this.later(ms, () => this.setState({ pStage: i + 1 })));
+    if (loop) this.later(10000, () => { this.setState({ pStage: 0 }); this.playPetition(true); });
+  }
   later(ms, fn) { if (!this._t) this._t = []; this._t.push(setTimeout(fn, ms)); }
   // The camera step plays your recording, then moves on by itself.
   arm() {
@@ -572,6 +636,7 @@ class Component extends DCLogic {
       'see-bins': { screen: 'see', story: 'bins' }, map: { screen: 'map', story: 'bins' }, 'map-works': { screen: 'map', story: 'bins', worksOn: true }, choose: { screen: 'map', story: 'bins', choosing: true },
       camera: { screen: 'camera', story: 'bins' }, review: { screen: 'review', story: 'bins' }, note: { screen: 'note', story: 'bins' }, sent: { screen: 'sent', story: 'bins', sent: true },
       'see-bench': { screen: 'see', story: 'bench' }, issue: { screen: 'issue', story: 'bench', cur: 'bench' },
+      petition: { screen: 'petition', story: 'bench', cur: 'bench', voiced: { bench: true } },
       'issue-in': { screen: 'issue', story: 'bench', cur: 'bench', voiced: { bench: true } },
       follow: { screen: 'follow', story: 'bins', sent: true }, you: { screen: 'you', story: 'bins', sent: true }, 'you-delete': { screen: 'you', story: 'bins', sent: true, deleting: 'bins' },
     };
@@ -673,13 +738,14 @@ class Component extends DCLogic {
     const followIds = ['bench', 'pas', 'fanal'].concat(sent && !(s.deleted || {}).bins ? ['bins'] : []);
 
     this._vals = { screen, story };
+    if (screen === 'petition' && !s.screen && !this._pStarted) { this._pStarted = true; setTimeout(() => this.playPetition(true), 0); }
     setTimeout(() => this.bindDrags(), 0);
     if (screen === 'map') setTimeout(() => this.bindMap(), 0);
     const camFlow = screen === 'camera' && s.screen === 'camera';
     if (camFlow) setTimeout(() => this.arm(), 0); else if (this._armed) this._armed = null;
     return {
       isSee: screen === 'see', isMap: screen === 'map', isCamera: screen === 'camera', isNote: screen === 'note', isSent: screen === 'sent',
-      isIssue: screen === 'issue', isReview: screen === 'review', isFollow: screen === 'follow', isYou: screen === 'you',
+      isIssue: screen === 'issue', isPetition: screen === 'petition', isReview: screen === 'review', isFollow: screen === 'follow', isYou: screen === 'you',
       seeVideo: story === 'bench' ? './media/see-bench.mp4' : './media/see-bins.mp4',
       seePoster: story === 'bench' ? './photos/bench-spot.jpg' : './photos/bins.jpg',
       seeAria: story === 'bench' ? 'Walking up to the planters on Passeig de Sant Joan' : 'Walking up to full bins on Carrer de Provença',
@@ -692,7 +758,7 @@ class Component extends DCLogic {
       reviewAsk: story === 'bench' ? 'Can you see the spot clearly?' : 'Can you see the problem clearly?',
       reviewWhere: story === 'bench' ? 'Passeig de Sant Joan, 98' : 'Carrer de Provença, 290',
       retake: () => { this.clear(); set({ screen: 'camera' }); },
-      usePhoto: () => { this.clear(); set(story === 'bench' ? { screen: 'issue', cur: 'bench', voiced: { ...voiced, bench: true } } : { screen: 'note' }); },
+      usePhoto: () => { this.clear(); if (story === 'bench') { set({ screen: 'petition', cur: 'bench', voiced: { ...voiced, bench: true }, pStage: 0 }); this.playPetition(false); } else set({ screen: 'note' }); },
       openQuorum: () => { this.clear(); set({ screen: 'map', sheetOpen: false, choosing: false, justOpened: true }); },
       mapOpenCls: s.justOpened && screen === 'map' ? 'q-open' : '',
       works: worksOn ? WORKS.map((w) => ({ ...w, t: at(w.mx, w.my, 18), open: () => { if (this._moved) { this._moved = false; return; } set({ work: w.id }); } })) : [],
@@ -722,6 +788,17 @@ class Component extends DCLogic {
       send: () => { this.clear(); set({ screen: 'sent', sent: true }); },
       toMap: go('map'),
       cur,
+      ...(() => {
+        const k = s.pStage || 0;
+        const status = ['Your voice makes 25', 'Drafting the petition from 25 voices', 'Drafting the petition from 25 voices', 'Drafting the petition from 25 voices', 'Attaching photos and the law it rests on', "Adding 25 neighbours' names", 'Filing with the Eixample District', 'Filing with the Eixample District', 'Filed with the Eixample District'][k];
+        return {
+          pCount: k >= 1 ? '25' : '24', pCountCls: k >= 1 ? 'q-tick' : '', pBar: k >= 1 ? 1 : 0.96,
+          pHead: k >= 1 ? 'Petition reached' : '1 more for a petition',
+          p2: k >= 2, p3: k >= 3, p4: k >= 4, p5: k >= 5, p6: k >= 6, p8: k >= 8, pWorking: k >= 1 && k < 8, pStatus: status,
+          pSigners: ['M', 'J', 'A', 'L', 'R', '+20'].map((i, n) => ({ i, ml: n ? -8 : 0, d: `${n * 0.08}s` })),
+          pDone: () => { this.clear(); set({ screen: 'issue', cur: 'bench' }); },
+        };
+      })(),
       addVoice: () => { this.clear(); set({ screen: 'camera', story: 'bench', cur: c.id }); },
       removeVoice: () => set({ voiced: { ...voiced, [c.id]: false } }),
       sumOpenStr: s.sumOpen ? 'true' : 'false', sumRot: s.sumOpen ? 180 : 0, sumClamp: s.sumOpen ? 12 : 1,
