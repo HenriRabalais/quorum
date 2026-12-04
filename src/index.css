@@ -194,3 +194,17 @@ img { max-width: 100%; border-radius: 10px; }
 .retake input { display: none; }
 .use-photo { background: #0B7A53; color: #FFFFFF; }
 .nav-chip { flex: none; height: 32px; padding: 0 12px 0 10px; border-radius: 16px; border: 1px solid rgba(15,17,20,.1); background: #FFFFFF; color: #4C8DFF; font-size: 13px; font-weight: 600; white-space: nowrap; display: flex; align-items: center; gap: 6px; text-decoration: none; box-sizing: border-box; }
+
+/* Demo footage: the walk-up before the app, and the camera recording in place of an upload */
+.walkup { position: fixed; inset: 0; max-width: 480px; margin: 0 auto; border: 0; padding: 0; background: #0F1114; text-align: left; cursor: pointer; display: block; width: 100%; }
+.walkup video, .camera video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.walkup-fade { position: absolute; left: 0; right: 0; bottom: 0; height: 360px; background: linear-gradient(180deg, rgba(15,17,20,0), rgba(15,17,20,.78)); }
+.walkup-body { position: absolute; left: 24px; right: 24px; bottom: 48px; display: flex; flex-direction: column; gap: 24px; animation: qUp .45s cubic-bezier(.23,1,.32,1) both; }
+.walkup q { color: #FFFFFF; font-size: 28px; font-weight: 600; line-height: 1.2; text-wrap: balance; }
+.walkup-hint { color: #FFFFFF; font-size: 13px; line-height: 1.4; display: flex; align-items: center; gap: 8px; }
+.walkup-dot { width: 8px; height: 8px; border-radius: 4px; background: #FFFFFF; flex: none; }
+.camera { position: fixed; inset: 0; max-width: 480px; margin: 0 auto; background: #000000; z-index: 45; }
+.camera-skip { position: absolute; inset: 0; border: 0; background: transparent; }
+.camera-close { position: absolute; top: 54px; left: 16px; z-index: 1; }
+.app.bare.opening { animation: qOpen .5s cubic-bezier(.23,1,.32,1) backwards; }
+@keyframes qOpen { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: none; } }
