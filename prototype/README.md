@@ -14,7 +14,7 @@ Open `App.dc.html` (or `FixSee.dc.html`) to play the whole flow. Each other file
 | Story | Steps |
 |---|---|
 | Fix: full bins | `FixSee` sees an issue (Nick's video), `FixMap` opens Quorum, `FixChoose` fix or change, `FixCamera` takes a photo (screen recording), `FixReview` checks the photo (retake or use it), `FixNote` adds a note, `FixSent` sent |
-| Vote: a bench | `VoteSee` sees a spot (Nick's video), `VoteIssue` opens the issue, `VoteIn` adds their voice, which tips it to a petition at 25 |
+| Vote: a bench | `VoteSee` sees a spot (Nick's video), `VoteIssue` opens the issue, `VoteIn` adds their voice, which tips it to 25, then `VotePetition` shows the AI drafting the petition, signing it with 25 names and filing it with the district |
 | Tabs | `Following`, `You` |
 
 The map moves like Google Maps: drag with one finger, pinch with two, double-tap or scroll to zoom.
