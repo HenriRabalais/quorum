@@ -133,7 +133,20 @@ committed to answer (landscape.md §1).
 **Size.** After. Needs a district role, a status change by that role, and an agreement with the district.
 The statuses already exist in `spots.status`.
 
-### 6. Join the campaign that already exists
+### 6. A weekly summary for the district
+
+**What the district sees.** Once a week, one email or page for district staff: the places with the most
+backing, each with its evidence already grouped (photos, voice transcripts, the city's own IRIS history
+nearby), which route it belongs to, and how far each spot is from the next step on the scale.
+
+**Why.** It saves the district work instead of adding to it, which is "helping them work alongside its
+citizens" in practice: staff get sorted, located evidence in place of scattered single reports, on their
+schedule. *Inferred:* a district that finds Quorum useful is more likely to answer in it (idea 5).
+
+**Size.** After: a scheduled query over `spots_with_counts` and `proposals`, and an agreement on who
+receives it.
+
+### 7. Join the campaign that already exists
 
 **What the resident sees.** On the spot: "Part of the AVV Dreta de l'Eixample's campaign for a calm
 carrer de Girona", with a link to join the association or its next meeting, and the association listed as
@@ -146,7 +159,7 @@ political trap.
 **Size.** After: a `campaigns` table linked to spots, filled by hand at first. ⚠️ No open dataset of
 associations' live campaigns was looked for.
 
-### 7. Offers, not only problems
+### 8. Offers, not only problems
 
 **What the resident sees.** A fourth thing to pin besides a problem: an offer ("I can help at the school
 crossing at 9:00", "I'll water this tree pit", "I can translate the letter to Urdu"). Offers gather on
@@ -157,7 +170,20 @@ accept; *Protegim les escoles* already relies on volunteers at drop-off and pick
 
 **Size.** After: a new report kind or category, which changes `src/lib/types.ts` and the capture screen.
 
-### 8. Thank the crew, through the city's own channel
+### 9. Wishes, not only problems
+
+**What the resident sees.** A way to pin an improvement they would like, with no fault behind it: a
+bench, a tree, a play corner, a water fountain. Wishes gather backing on the spot like problems do, and
+the petition presents them as proposals.
+
+**Why.** It is the most direct way to show residents making the city better rather than reporting what is
+wrong, and it gives the district ideas it can say yes to.
+
+**Size.** After: a new report kind or category, which changes `src/lib/types.ts` and the capture screen,
+like idea 8. Wishes that need money point to the participatory budget when one is open (civic-routes.md
+§2).
+
+### 10. Thank the crew, through the city's own channel
 
 **What the resident sees.** When a spot is fixed, every backer is asked once: "Say thanks to the crew?"
 One tap files a thank-you to the city.
@@ -169,7 +195,7 @@ Thanks reaching the crews is a cheap, real way to work alongside them.
 **Size.** After: IRIS has no write API (civic-routes.md §6), so the app would prefill the city's form.
 ⚠️ Whether the thanks are passed to the crew was not found.
 
-### 9. Typical time to fix, before a repair is filed
+### 11. Typical time to fix, before a repair is filed
 
 **What the resident sees.** When filing a repair: "In the Eixample, the city closes street-maintenance
 requests in a median of 3 days; this goes to the city's IRIS service, not to a petition."
@@ -193,7 +219,7 @@ area for the Eixample, incidents closed in 2025:
 Every Eixample barri with more than one record, la Dreta de l'Eixample included (7,041 requests), has a median of 3 days. The 2025 file mixes Catalan
 and English type names (`INCIDENCIA` and `ISSUE`), so both must be filtered.
 
-### 10. Your district's budget, in one line
+### 12. Your district's budget, in one line
 
 **What the resident sees.** On the district page: "The Eixample district spent €48.1 million in 2024:
 €46.7 million running costs and €1.4 million investment. Larger works here are paid through the city's
@@ -211,7 +237,7 @@ project was found (searches for "inversions" and "pressupost districte" returned
 
 **Size.** After (screen), though the query is ready.
 
-### 11. Turn up together
+### 13. Turn up together
 
 **What the resident sees.** "The Consell de Barri de la Dreta de l'Eixample meets 14 December at 18:00.
 6 neighbours from this spot are going." A one-tap "I'll go" and a reminder.
@@ -221,7 +247,7 @@ backing into civic presence.
 
 **Size.** After. ⚠️ Reading meetings from decidim.barcelona's GraphQL API was not tested.
 
-### 12. Bring a neighbour from your building
+### 14. Bring a neighbour from your building
 
 **What the resident sees.** After backing a spot, a share card with the spot's photo and a QR code to
 print for the building's lobby or the shop window on the corner.
@@ -231,7 +257,7 @@ reaches neighbours without the app.
 
 **Size.** After: a share screen and a public spot link.
 
-### 13. Your civic record, without a leaderboard
+### 15. Your civic record, without a leaderboard
 
 **What the resident sees.** A private page: "You backed 4 spots; 2 were answered, 1 was fixed", with the
 city's answers and the before-and-after photos.
@@ -241,7 +267,7 @@ while avoiding points, badges and rankings that would turn reports into noise.
 
 **Size.** After: a query over `reports` by `author_id` plus a screen.
 
-### 14. Who did the work
+### 16. Who did the work
 
 **What the resident sees.** On a fixed spot or a nearby work: who built it and who ordered it.
 
@@ -253,7 +279,7 @@ while avoiding points, badges and rankings that would turn reports into noise.
 
 **Size.** After. Low priority: it informs more than it brings people together.
 
-### 15. Minor contracts by district
+### 17. Minor contracts by district
 
 **Not usable now.** The dataset **Contractes menors** (`contractes-menors`) stops at its 2018 file
 (resource `69ae574f-adfc-4660-8f81-73103de169ff`, last modified 9 January 2020), and the quarterly
